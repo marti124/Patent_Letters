@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tribal Nation Letter and Brochure Generator (v2.4)</title>
+<title>Tribal Nation Letter and Brochure Generator (v2.5)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f3f4f6}
@@ -112,7 +112,7 @@ input::placeholder{color:#9ca3af;font-style:italic}
 <!-- STEP 1 -->
 <div id="step1" class="fw">
   <h1 class="ft">Tribal Nation Letter and Brochure Generator</h1>
-  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 2.4</p>
+  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 2.5</p>
   <p class="fs">Generate personalized cover letters, tribal procurement savings reports, and constitutional brochures for federally recognized tribal nations in the contiguous 48 states. Print one tribe at a time. Works in any browser. No downloads.</p>
   <p class="note ctr" style="margin-bottom:12px">Covers the 345 federally recognized tribes in the lower 48 states (33 states). Alaska’s 227 Native entities are not included: most have no reservation, and their lands are held by Native corporations under the 1971 Alaska Native Claims Settlement Act.</p>
   <div class="ctr" style="margin-bottom:12px"><button class="btn bguide" onclick="toggleGuide()">User Guide</button></div>
@@ -403,12 +403,12 @@ function printOne(){
 }
 
 function doPrint(){
-  // Build filename: ST-TRIBE_NAME_v2.4
+  // Build filename: ST-TRIBE_NAME_v2.5
   // Browsers use document.title as the default "Save as PDF" filename.
   var origTitle=document.title;
   var safeName=(ctn||'Tribe').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
   var safeState=(cst||'XX');
-  document.title=safeState+'-'+safeName+(getMode()==='email'?'_attachments':'')+'_v2.4';
+  document.title=safeState+'-'+safeName+(getMode()==='email'?'_attachments':'')+'_v2.5';
   window.print();
   setTimeout(function(){document.title=origTitle;},1500);
 }
@@ -549,7 +549,7 @@ function makeAC(st,tn,pop,s){
   a+='<tr class="tr"><td style="text-align:right;padding-right:8pt"><strong>TOTALS</strong></td><td><strong>'+f$(s.total)+'</strong></td><td><strong>'+fK(s.floor)+'</strong></td><td><strong>'+fK(s.ceiling)+'</strong></td></tr></table>';
   a+='<div style="display:flex;gap:8pt;margin:8pt 0">';
   a+='<div style="flex:1;background:#d4edda;border:2px solid #28a745;padding:8pt;text-align:center;border-radius:4pt"><div style="font-size:9pt;font-weight:bold;color:#155724;margin-bottom:2pt">FLOOR: SAVINGS BUYING ONLY NEWLY DESIGNED EQUIPMENT</div><div style="font-size:18pt;font-weight:bold;color:#155724">'+fK(s.floor)+'</div><div style="font-size:8.5pt;color:#155724">15% competitive-pressure discount \u2014 prices fall because remakes exist, as brand-name drugs fall when generics enter</div></div>';
-  a+='<div style="flex:1;background:#1F4E79;color:white;padding:8pt;text-align:center;border-radius:4pt"><div style="font-size:9pt;font-weight:bold;margin-bottom:2pt">CEILING: SAVINGS BUYING NEW EQUIPMENT BUILT TO A DESIGN USING ONLY PATENT-EXPIRED COMPONENTS</div><div style="font-size:18pt;font-weight:bold">'+fK(s.ceiling)+'</div><div style="font-size:8.5pt">45% remake discount \u2014 based on prices abroad, where brand-new vehicles built to old designs sell for $6,000 to $18,000</div></div></div>';
+  a+='<div style="flex:1;background:#d4edda;border:2px solid #28a745;padding:8pt;text-align:center;border-radius:4pt"><div style="font-size:9pt;font-weight:bold;color:#155724;margin-bottom:2pt">CEILING: SAVINGS BUYING NEW EQUIPMENT BUILT TO A DESIGN USING ONLY PATENT-EXPIRED COMPONENTS</div><div style="font-size:18pt;font-weight:bold;color:#155724">'+fK(s.ceiling)+'</div><div style="font-size:8.5pt;color:#155724">45% remake discount \u2014 based on prices abroad, where brand-new vehicles built to old designs sell for $6,000 to $18,000</div></div></div>';
   a+='<div style="background:#e9ecef;border:1px solid #adb5bd;padding:8pt;text-align:center;margin-bottom:8pt;border-radius:4pt"><div style="font-size:18pt;font-weight:bold;color:#1a3a5c">'+f$(s.ci)+'</div><div style="font-size:10pt;font-weight:bold;color:#1a3a5c">Citizen Impact</div><div style="font-size:9pt;color:#555">'+s.hh.toLocaleString("en-US")+' households \u00d7 $3,385 per year in overpayment on vehicles, equipment, and appliances. This is the standing figure: the harm to your tribal nation\u2019s citizens from blocked competition.</div></div>';
   a+='<div style="display:flex;gap:8pt;font-size:8.5pt;line-height:1.3;color:#444;margin-bottom:6pt">';
   a+='<div style="flex:1"><strong>Fleet estimates:</strong> Population-based model using on-reservation/service area population. Population adjustment factors: 1.40\u00d7 (under 5K) to 0.85\u00d7 (over 200K) for fleet categories only. Small-tribe minimums ensure realistic procurement floors. <strong>Floor discount (15%):</strong> Competitive pressure on current-model prices when remakes exist. Generic drugs show 30\u201380% brand-name price drops; 15% is conservative for equipment.</div>';

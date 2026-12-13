@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trucking Association Letter and Brochure Generator (v12)</title>
+<title>Trucking Association Letter and Brochure Generator (v14)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f3f4f6}
@@ -52,16 +52,16 @@ h1.ft{font-size:22px;color:#1a3a5c;font-family:Georgia,serif;text-align:center;m
 .b3p{font-family:Arial,'Liberation Sans',sans-serif;font-size:9.5pt;line-height:1.28;color:#2A2A2A;padding:0.25in 0.4in 0.3in 0.4in}
 .b3p p{margin:0 0 4pt 0}
 .b3p strong{color:#0F2A4A}
-.b3-hero1{background:#0F2A4A;color:white;padding:12pt 18pt;margin-bottom:8pt;border-bottom:5pt solid #C79B4C}
-.b3-hero1 .b3-h1{font-family:Georgia,serif;font-size:21pt;margin:0 0 4pt 0;line-height:1.08;font-weight:bold;color:white}
-.b3-hero1 .b3-h2{font-family:Georgia,serif;font-size:13.5pt;color:#C79B4C;margin:0 0 7pt 0;font-style:italic;line-height:1.15}
-.b3-hero1 .b3-deck{font-size:9pt;color:#F4EEDC;font-style:italic;line-height:1.35;margin:0}
-.b3-hero2{background:#8B2332;color:white;padding:9pt 16pt;margin-bottom:6pt;border-bottom:4pt solid #C79B4C}
-.b3-hero2 .b3-h1{font-family:Georgia,serif;font-size:18pt;margin:0 0 2pt 0;line-height:1.05;color:white;font-weight:bold}
-.b3-hero2 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0;font-style:italic;color:#F4EEDC}
-.b3-hero3{background:#C79B4C;color:#0F2A4A;padding:6pt 16pt;margin-bottom:4pt;border-bottom:3pt solid #0F2A4A}
-.b3-hero3 .b3-h1{font-family:Georgia,serif;font-size:17pt;margin:0 0 1pt 0;line-height:1.05;color:#0F2A4A;font-weight:bold}
-.b3-hero3 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0;font-style:italic;color:#0F2A4A}
+.b3-hero1{background:white;color:black;padding:10pt 16pt;margin-bottom:8pt;border:1.5pt solid black}
+.b3-hero1 .b3-h1{font-family:Georgia,serif;font-size:21pt;margin:0 0 4pt 0;line-height:1.08;font-weight:bold;color:black}
+.b3-hero1 .b3-h2{font-family:Georgia,serif;font-size:13.5pt;color:black;margin:0 0 6pt 0;line-height:1.15}
+.b3-hero1 .b3-deck{font-size:10.5pt;color:black;line-height:1.35;margin:0}
+.b3-hero2{background:white;color:black;padding:8pt 16pt;margin-bottom:6pt;border:1.5pt solid black}
+.b3-hero2 .b3-h1{font-family:Georgia,serif;font-size:18pt;margin:0 0 2pt 0;line-height:1.05;color:black;font-weight:bold}
+.b3-hero2 .b3-h2{font-family:Georgia,serif;font-size:13pt;margin:0;color:black}
+.b3-hero3{background:white;color:black;padding:6pt 16pt;margin-bottom:4pt;border:1.5pt solid black}
+.b3-hero3 .b3-h1{font-family:Georgia,serif;font-size:17pt;margin:0 0 1pt 0;line-height:1.05;color:black;font-weight:bold}
+.b3-hero3 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0;color:black}
 .b3-sect{background:#0F2A4A;color:white;font-family:Georgia,serif;font-size:10pt;padding:3pt 10pt;margin:5pt 0 2pt 0;letter-spacing:0.02em;border-left:4pt solid #C79B4C;font-weight:bold}
 .b3-stat{display:table;width:100%;border-collapse:separate;border-spacing:5pt 0;margin:4pt 0}
 .b3-stat-cell{display:table-cell;width:25%;background:#F4EEDC;border-top:3pt solid #C79B4C;padding:6pt;text-align:center;vertical-align:top}
@@ -103,7 +103,7 @@ input::placeholder{color:#9ca3af;font-style:italic}
 
 <div id="step1" class="fw">
   <h1 class="ft">Trucking Association Letter and Brochure Generator</h1>
-  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 12</p>
+  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 14</p>
   <p class="fs">Write to the 50 state trucking associations and 12 national ones about <em>The Second Monopoly</em>: a one-page letter or an email, and a three-page brochure. One association at a time. Works in any browser. No downloads.</p>
   <div class="ctr" style="margin-bottom:12px"><button class="btn bguide" onclick="toggleGuide()">User Guide</button></div>
   <div id="guidePanel" class="guide-panel">
@@ -121,7 +121,7 @@ input::placeholder{color:#9ca3af;font-style:italic}
       <li>Choose a printed letter or an email, then State or National, then an association. The office title, address and any email fill in from the tool&rsquo;s data, checked December 12, 2026.</li>
       <li>A leader&rsquo;s name is optional. Leave it blank and the letter goes to the office (&ldquo;Office of the President&rdquo;, &ldquo;Dear President,&rdquo;). Type a name you have confirmed and the letter reads &ldquo;Dear Kendra Hems,&rdquo;.</li>
       <li>Use the Google links to confirm the address, the name or the email. A &#9888; marks an association whose details could not be confirmed; call before mailing.</li>
-      <li>Click Preview. For a letter, print all five pages. For an email, click Copy email, paste it into your message, and attach the PDF from &ldquo;Save brochure as PDF.&rdquo;</li>
+      <li>Click Preview. For a letter, print all four pages. For an email, click Copy email, paste it into your message, and attach the PDF from &ldquo;Save brochure as PDF.&rdquo;</li>
     </ol>
     <h2>Letter or Email</h2>
     <p>A printed letter shows no web addresses: the article carries an asterisk, and a footnote says &ldquo;* Email me for the link.&rdquo; An email has the links built in. Where the data lists two emails, a box lets you pick one, or both.</p>
@@ -170,7 +170,7 @@ input::placeholder{color:#9ca3af;font-style:italic}
     <div id="vfyBox"></div>
     <div style="margin-top:4px;font-size:12px"><button type="button" class="vfylink" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit" onclick="openReportModal()">&#9993;&#65039; Report data error (copy to clipboard)</button></div>
   </div>
-  <div class="ctr" style="margin-top:16px"><button class="btn bn" id="genBtn" onclick="printOne()">Preview &amp; Print (5 pages)</button></div>
+  <div class="ctr" style="margin-top:16px"><button class="btn bn" id="genBtn" onclick="printOne()">Preview &amp; Print (4 pages)</button></div>
   <div id="s2m"></div>
 </div>
 
@@ -258,7 +258,7 @@ function printOne(){
   $('printBtn').innerHTML=em?'&#128424; Save brochure as PDF':'&#128424; Print / Save as PDF';
   $('step2').style.display='none';$('preview').style.display='block';scrollTo(0,0);
 }
-function doPrint(){var o=document.title;var nm=(cur?cur.n:'Association').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');document.title=(cur?cur.st:'XX')+'-'+nm+(getMode()==='email'?'_brochure':'')+'_v12';window.print();setTimeout(function(){document.title=o},1500)}
+function doPrint(){var o=document.title;var nm=(cur?cur.n:'Association').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');document.title=(cur?cur.st:'XX')+'-'+nm+(getMode()==='email'?'_brochure':'')+'_v14';window.print();setTimeout(function(){document.title=o},1500)}
 function fD(){return new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'})}
 
 // ==================== COVER LETTER ====================
@@ -375,7 +375,7 @@ h+='<p>A publisher wants to see readers waiting before it commits. Two more step
 h+='</div>';
 // PAGE 3
 h+='<div class="page bp b3p">';
-h+='<div class="b3-hero3"><span class="b3-h1" style="display:inline">What a Truck Costs at the Dealer</span><span class="b3-h2" style="display:inline;margin-left:9pt;font-size:11pt">New today, or brand-new to a patent-expired design</span></div>';
+h+='<div class="b3-hero3"><span class="b3-h1" style="display:inline">What a Truck Costs at the Dealer</span><span class="b3-h2" style="display:inline;margin-left:9pt;font-size:12pt">New today, or brand-new to a patent-expired design</span></div>';
 h+='<table class="b3-cmp"><thead><tr><th></th><th>New Class 8 today</th><th>Brand-new 1999 design, after a ruling</th></tr></thead><tbody>';
 h+='<tr><td>Price</td><td>about $159,000 to $168,000 for a 2026 Kenworth T680 day cab at dealers (December 2026); sleepers and heavy-spec trucks cost more</td><td>about $80,000 (1999 Peterbilt 379)</td></tr>';
 h+='<tr><td>Emission-control parts</td><td>$3,000 to $5,000 in MECA-member components</td><td>none: no filter, no SCR, no DEF</td></tr>';
