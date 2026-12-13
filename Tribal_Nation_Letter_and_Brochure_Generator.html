@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tribal Nation Letter and Brochure Generator (v2.3)</title>
+<title>Tribal Nation Letter and Brochure Generator (v2.4)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f3f4f6}
@@ -112,7 +112,7 @@ input::placeholder{color:#9ca3af;font-style:italic}
 <!-- STEP 1 -->
 <div id="step1" class="fw">
   <h1 class="ft">Tribal Nation Letter and Brochure Generator</h1>
-  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 2.3</p>
+  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 2.4</p>
   <p class="fs">Generate personalized cover letters, tribal procurement savings reports, and constitutional brochures for federally recognized tribal nations in the contiguous 48 states. Print one tribe at a time. Works in any browser. No downloads.</p>
   <p class="note ctr" style="margin-bottom:12px">Covers the 345 federally recognized tribes in the lower 48 states (33 states). Alaska’s 227 Native entities are not included: most have no reservation, and their lands are held by Native corporations under the 1971 Alaska Native Claims Settlement Act.</p>
   <div class="ctr" style="margin-bottom:12px"><button class="btn bguide" onclick="toggleGuide()">User Guide</button></div>
@@ -403,12 +403,12 @@ function printOne(){
 }
 
 function doPrint(){
-  // Build filename: ST-TRIBE_NAME_v2.3
+  // Build filename: ST-TRIBE_NAME_v2.4
   // Browsers use document.title as the default "Save as PDF" filename.
   var origTitle=document.title;
   var safeName=(ctn||'Tribe').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
   var safeState=(cst||'XX');
-  document.title=safeState+'-'+safeName+(getMode()==='email'?'_attachments':'')+'_v2.3';
+  document.title=safeState+'-'+safeName+(getMode()==='email'?'_attachments':'')+'_v2.4';
   window.print();
   setTimeout(function(){document.title=origTitle;},1500);
 }
@@ -636,7 +636,7 @@ function brochureHTML(){
   h+='</div>';
   h+='<div><div class="nh">THE REMEDY</div>';
   h+='<div class="bs"><strong>A time-shift, not a repeal.</strong> A brand-new machine built to a design whose patents expired 20 or more years ago would face the federal standards its original model faced, and no later ones, with independent engineering certification that it is faithful to that design. It carries the original model year on a label and its own name, since trademarks stay with the original maker. New designs still meet today\u2019s standards.</div>';
-  h+='<div class="bs"><strong>A precedent in aviation.</strong> After the last patent on its original landing gear expired in 1969, Cessna built new 172 Skyhawks for 17 years to a certification basis written before 1965, while any competitor without Cessna’s permission faced newer rules. The FAA allowed that time-shift only for the certificate’s holder and those it licensed.</div>';
+  h+='<div class="bs"><strong>A precedent in aviation.</strong> After the last patent on its original landing gear expired in 1969, Cessna built new 172 Skyhawks for 17 years, from 1969 to 1986, to a certification basis written before 1965, while any competitor without Cessna’s permission faced newer rules. The FAA allowed that time-shift only for the certificate’s holder and those it licensed.</div>';
   h+='<div class="bs"><strong>Competitive pressure on current models.</strong> Your tribe saves even buying only current models. When remakes exist, makers must lower prices to compete, as brand-name drug prices fall 30–80% when generics enter.</div>';
   h+='<div class="bs"><strong>Manufacturing on tribal lands.</strong> Remakes could be built on tribal lands, creating jobs for tribal members. Congress or the President keeps full authority over imports.</div>';
   h+='<div class="bs" style="font-weight:bold">The book comes first. In print, it gives the argument the public hearing a test case will need. That case, brought by one or a few of the 345 independent nations, can make history.</div>';

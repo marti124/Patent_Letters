@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trucking Assn — Letter &amp; Brochure Generator (v5)</title>
+<title>Trucking Association Letter and Brochure Generator (v12)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#f3f4f6}
@@ -21,206 +21,124 @@ h1.ft{font-size:22px;color:#1a3a5c;font-family:Georgia,serif;text-align:center;m
 .btn{padding:12px 28px;font-size:15px;font-weight:600;border:none;border-radius:8px;cursor:pointer;display:inline-block;margin:4px}
 .bn{background:#1a3a5c;color:white}.bn:hover{background:#15304a}
 .bw{background:white;color:#1a3a5c;border:2px solid #1a3a5c}.bw:hover{background:#eef3f8}
+.bred{background:#c0392b;color:white}.bred:hover{background:#a93226}
 .bgrn{background:#27ae60;color:white}.bgrn:hover{background:#1e8449}
 .err{text-align:center;color:#dc2626;font-size:13px;margin-top:8px}
 .ok{text-align:center;color:#27ae60;font-size:13px;margin-top:8px}
 .note{font-size:12px;color:#888;margin-top:6px;font-style:italic}
 .guide-panel{display:none;max-width:720px;margin:0 auto;padding:24px;background:white;border:2px solid #1a3a5c;border-radius:10px;margin-top:16px;max-height:70vh;overflow-y:auto;text-align:left;font-size:14px;line-height:1.6;color:#333}
 .guide-panel h2{color:#1a3a5c;font-family:Georgia,serif;font-size:18px;border-bottom:2px solid #1a3a5c;padding-bottom:4px;margin:20px 0 10px}
-.guide-panel h2:first-child{margin-top:0}
-.guide-panel h3{color:#1a3a5c;font-size:15px;margin:14px 0 6px}
 .guide-panel p{margin-bottom:10px}
-.guide-panel ul,.guide-panel ol{margin-left:20px;margin-bottom:10px}
+.guide-panel ol,.guide-panel ul{margin-left:20px;margin-bottom:10px}
 .guide-panel li{margin-bottom:6px}
 .guide-panel .close-guide{position:sticky;top:0;background:white;padding:8px 0;text-align:right;border-bottom:1px solid #eee;margin-bottom:10px}
 .bguide{background:#4a6fa5;color:white;font-size:14px;padding:8px 20px;border-radius:6px}
 .vfylink{display:inline-block;margin-top:6px;font-size:12px;color:#1a73e8;cursor:pointer;text-decoration:underline}
 .vfylink:hover{color:#1558b0}
+.datacur{font-size:14px;color:#888;margin-top:4px;font-style:italic;line-height:1.5;text-align:center}
 .otsel{display:flex;gap:12px;justify-content:center;margin:16px 0}
-.otsel label{display:flex;align-items:center;gap:6px;padding:14px 24px;border:2px solid #d1d5db;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;color:#374151;transition:all 0.15s}
+.otsel label{display:flex;align-items:center;gap:6px;padding:12px 20px;border:2px solid #d1d5db;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;color:#374151}
 .otsel input[type=radio]{width:18px;height:18px;accent-color:#1a3a5c}
 .otsel label:has(input:checked){border-color:#1a3a5c;background:#eef3f8;color:#1a3a5c}
 .addrwarn{background:#fff3cd;border:1px solid #e0c36a;border-radius:6px;padding:10px 14px;margin-top:8px;font-size:13px;line-height:1.5;color:#856404}
-.addrwarn strong{color:#7a5900}
-.cl[contenteditable]:focus{outline:2px dashed #2980b9;outline-offset:4px}
-.cl[contenteditable]:hover{outline:1px dashed #aaa;outline-offset:4px}
-.chktog{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;font-size:14px;font-weight:600;color:#374151}
-.chktog input{width:18px;height:18px;accent-color:#1a3a5c}
-/* Print controls bar */
-.print-controls{position:fixed;top:14px;left:14px;background:#fff;
-  border:1px solid #d1d5db;padding:8px 14px;border-radius:5px;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:50;display:none;
-  font-family:'Segoe UI',system-ui,sans-serif}
-.print-controls.show{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.print-controls button{padding:6px 14px;font-family:inherit;cursor:pointer;
-  border-radius:4px;border:1px solid #d1d5db;background:#fff;font-size:.9em}
-.print-controls button:hover{background:#f9fafb}
-.print-controls .pc-primary{background:#1a3a5c;color:white;border-color:#1a3a5c}
-.print-controls .pc-primary:hover{background:#15304a}
-.editable-note{font-size:.82em;color:#888;font-style:italic}
-/* Print area */
-.print-area{display:none}
-.print-area.show{display:block;background:#e5e7eb;padding:70px 0 60px}
-/* Page styles */
+.toolbar{position:sticky;top:0;z-index:100;background:#1a3a5c;padding:10px 20px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar .btn{padding:8px 20px;font-size:14px}
+.th{color:white;font-size:13px;opacity:0.8}
 .page{width:8.5in;background:white;margin:12px auto;border:1px solid #ccc;box-shadow:0 2px 8px rgba(0,0,0,0.12)}
-.cl{font-family:Calibri,Carlito,sans-serif;font-size:10.5pt;line-height:1.15;padding:0.5in;min-height:11in}
-.bp{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:9pt;padding:0.4in;min-height:11in}
-.nb{background:#1a3a5c;color:white;text-align:center;padding:6pt 8pt 5pt;font-size:13pt;font-weight:bold;letter-spacing:.5pt;font-family:Georgia,serif}
-.rb{background:#c0392b;color:white;text-align:center;padding:4pt 8pt;font-size:9pt;font-weight:bold}
-.nh{background:#1a3a5c;color:white;font-weight:bold;padding:4pt 6pt;font-size:9pt;margin-bottom:4pt;font-family:Georgia,serif}
-.SB{font-size:17pt;font-weight:bold;color:#1a3a5c;line-height:1.1;font-family:Georgia,serif;text-align:center;margin:3pt 0}
-.SM{font-size:13pt;font-weight:bold;color:#1a3a5c;line-height:1.1;font-family:Georgia,serif;text-align:center}
-.bs{font-size:9pt;line-height:1.3;margin-bottom:2pt}
-.bsm{font-size:7.5pt;line-height:1.25;margin-bottom:2pt}
-.sh{font-size:9pt;font-weight:bold;color:#1a3a5c;margin-bottom:2pt;margin-top:4pt}
-.sn2{font-weight:bold;color:#1a3a5c;font-size:9pt}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8pt}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt}
-.ib{border:1px solid #ccc;padding:5pt 7pt;background:#f8f9fa;margin-bottom:5pt}
-.qb{background:#eef3f8;border-left:4pt solid #1a3a5c;padding:5pt 8pt;font-size:9pt;line-height:1.3}
-.afb{background:#eef3f8;border:1px solid #c5d4e6;padding:5pt 8pt;font-size:9pt;line-height:1.3}
-.bb{background:#eef3f8;border:1px solid #c5d4e6;padding:5pt;margin-top:4pt}
-.bbt{font-weight:bold;color:#1a3a5c;font-size:9pt;margin-bottom:2pt;font-family:Georgia,serif}
-.svb{background:#E8E8E8;border:1px solid #999;padding:8pt 12pt;margin-bottom:6pt}
-.svt{font-weight:bold;font-size:11pt;margin-bottom:2pt}
-.svd{font-size:10pt;text-align:left}
-.mss{font-size:9pt;line-height:1.3;margin-bottom:2pt}
-.bt{width:100%;border-collapse:collapse;font-size:8.5pt;margin:4pt 0}
-.bt th{background:#1a3a5c;color:white;padding:4pt;text-align:center;font-size:8pt;border:1pt solid #999}
-.bt td{padding:3pt 4pt;border:1pt solid #999;font-size:8pt}
-.bt tr:nth-child(even) td{background:#EDF2F9}
-
-/* ============ V3 BROCHURE STYLES (canonical palette) ============ */
-/* Palette: navy #0F2A4A, crimson #8B2332, gold #C79B4C, cream #F4EEDC */
+.cl{font-family:Calibri,Carlito,sans-serif;font-size:10.5pt;line-height:1.15;padding:0.4in;min-height:11in}
+.cl[contenteditable]:focus{outline:2px dashed #2980b9;outline-offset:4px}
+.bp{height:11in;overflow:hidden}
+/* Brochure palette: navy #0F2A4A, crimson #8B2332, gold #C79B4C, cream #F4EEDC */
 .b3p{font-family:Arial,'Liberation Sans',sans-serif;font-size:9.5pt;line-height:1.28;color:#2A2A2A;padding:0.25in 0.4in 0.3in 0.4in}
 .b3p p{margin:0 0 4pt 0}
 .b3p strong{color:#0F2A4A}
-.b3p em{color:#2A2A2A}
-.b3-hero1{background:#0F2A4A;color:white;padding:13pt 18pt;margin-bottom:8pt;border-bottom:5pt solid #C79B4C}
-.b3-hero1 .b3-h1{font-family:Georgia,serif;font-size:22pt;margin:0 0 4pt 0;line-height:1.08;font-weight:bold;color:white}
-.b3-hero1 .b3-h2{font-family:Georgia,serif;font-size:14pt;color:#C79B4C;margin:0 0 8pt 0;font-style:italic;line-height:1.15}
+.b3-hero1{background:#0F2A4A;color:white;padding:12pt 18pt;margin-bottom:8pt;border-bottom:5pt solid #C79B4C}
+.b3-hero1 .b3-h1{font-family:Georgia,serif;font-size:21pt;margin:0 0 4pt 0;line-height:1.08;font-weight:bold;color:white}
+.b3-hero1 .b3-h2{font-family:Georgia,serif;font-size:13.5pt;color:#C79B4C;margin:0 0 7pt 0;font-style:italic;line-height:1.15}
 .b3-hero1 .b3-deck{font-size:9pt;color:#F4EEDC;font-style:italic;line-height:1.35;margin:0}
 .b3-hero2{background:#8B2332;color:white;padding:9pt 16pt;margin-bottom:6pt;border-bottom:4pt solid #C79B4C}
-.b3-hero2 .b3-h1{font-family:Georgia,serif;font-size:18pt;margin:0 0 2pt 0;line-height:1.05;color:white}
-.b3-hero2 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0 0 6pt 0;font-style:italic;color:#F4EEDC}
-.b3-hero2 p{font-size:8pt;color:white;margin:0;line-height:1.3}
-.b3-hero2 p strong{color:white}
-.b3-hero3{background:#C79B4C;color:#0F2A4A;padding:7pt 16pt;margin-bottom:5pt;border-bottom:3pt solid #0F2A4A}
-.b3-hero3 .b3-h1{font-family:Georgia,serif;font-size:16pt;margin:0 0 1pt 0;line-height:1.05;color:#0F2A4A}
+.b3-hero2 .b3-h1{font-family:Georgia,serif;font-size:18pt;margin:0 0 2pt 0;line-height:1.05;color:white;font-weight:bold}
+.b3-hero2 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0;font-style:italic;color:#F4EEDC}
+.b3-hero3{background:#C79B4C;color:#0F2A4A;padding:6pt 16pt;margin-bottom:4pt;border-bottom:3pt solid #0F2A4A}
+.b3-hero3 .b3-h1{font-family:Georgia,serif;font-size:17pt;margin:0 0 1pt 0;line-height:1.05;color:#0F2A4A;font-weight:bold}
 .b3-hero3 .b3-h2{font-family:Georgia,serif;font-size:12pt;margin:0;font-style:italic;color:#0F2A4A}
 .b3-sect{background:#0F2A4A;color:white;font-family:Georgia,serif;font-size:10pt;padding:3pt 10pt;margin:5pt 0 2pt 0;letter-spacing:0.02em;border-left:4pt solid #C79B4C;font-weight:bold}
 .b3-stat{display:table;width:100%;border-collapse:separate;border-spacing:5pt 0;margin:4pt 0}
-.b3-stat-cell{display:table-cell;background:#F4EEDC;border-top:3pt solid #C79B4C;padding:6pt 6pt;text-align:center;vertical-align:top}
-.b3-stat-cell.c1{width:23%}.b3-stat-cell.c2{width:23%}.b3-stat-cell.c3{width:17%}.b3-stat-cell.c4{width:37%}
-.b3-statnum{font-family:Georgia,serif;font-size:17pt;font-weight:bold;color:#0F2A4A;margin:0 0 3pt 0;line-height:1.0}
-.b3-statnum.long{font-size:14pt}
-.b3-statlabel{font-size:8.5pt;color:#2A2A2A;line-height:1.32;margin:0}
-.b3-penalty{font-size:9pt;color:#6B6356;margin:3pt 0 6pt 0;line-height:1.35}
-.b3-penalty strong{color:#8B2332}
+.b3-stat-cell{display:table-cell;width:25%;background:#F4EEDC;border-top:3pt solid #C79B4C;padding:6pt;text-align:center;vertical-align:top}
+.b3-statnum{font-family:Georgia,serif;font-size:16pt;font-weight:bold;color:#0F2A4A;margin:0 0 3pt 0;line-height:1.0}
+.b3-statlabel{font-size:8.5pt;line-height:1.3;margin:0}
 .b3-twocol{display:table;width:100%;border-collapse:separate;border-spacing:10pt 0;margin:3pt 0 5pt 0}
 .b3-twocol-cell{display:table-cell;width:50%;vertical-align:top;font-size:9.5pt;line-height:1.32}
 .b3-twocol-cell h5{font-family:Georgia,serif;font-size:11pt;color:#8B2332;margin:0 0 2pt 0;font-weight:bold}
 .b3-cmp{width:100%;border-collapse:collapse;margin:4pt 0;font-size:9pt}
 .b3-cmp th{background:#0F2A4A;color:white;padding:4pt 6pt;text-align:left;font-family:Georgia,serif;font-weight:bold;font-size:9.5pt;border-right:1pt solid white}
 .b3-cmp th:last-child{background:#8B2332;border-right:none}
-.b3-cmp th:first-child{width:60pt}
 .b3-cmp td{padding:3pt 6pt;border-bottom:0.5pt solid #d8d4ca;vertical-align:top;line-height:1.3}
-.b3-cmp td:first-child{font-weight:bold;color:#0F2A4A;background:#F4EEDC}
+.b3-cmp td:first-child{font-weight:bold;color:#0F2A4A;background:#F4EEDC;width:22%}
 .b3-cmp td:last-child{background:#faf6ec;color:#0F2A4A;font-weight:600}
 .b3-cmp-note{font-style:italic;color:#6B6356;font-size:9pt;margin:3pt 0 0 0}
-.b3-forces{display:table;width:100%;border-collapse:separate;border-spacing:3pt 2pt;margin:2pt 0 3pt 0}
-.b3-force{display:table-cell;width:50%;background:#F4EEDC;padding:4pt 6pt;vertical-align:top;border-left:3pt solid #C79B4C;font-size:8.5pt;line-height:1.25}
-.b3-force strong{color:#8B2332}
-.b3-fnd-grid{display:table;width:100%;border-collapse:separate;border-spacing:4pt 0;margin:1pt 0}
-.b3-fnd{display:table-cell;width:33.33%;background:#F4EEDC;padding:4pt 7pt;font-size:8pt;vertical-align:top;border-top:2pt solid #C79B4C;line-height:1.3}
-.b3-fnd-h{font-family:Georgia,serif;color:#0F2A4A;font-weight:bold;font-size:9pt;margin-right:4pt}
-.b3-bet{background:#F4EEDC;padding:4pt 8pt;margin:2pt 0 2pt 0;border-left:4pt solid #0F2A4A}
-.b3-bet p{font-size:8.5pt;margin-bottom:1pt;line-height:1.27}
-.b3-bet p strong{color:#8B2332}
-.b3-bet .b3-closer{font-family:Georgia,serif;font-style:italic;color:#0F2A4A;font-size:9pt;font-weight:bold}
-.b3-coalition{background:white;border-top:2pt solid #8B2332;border-bottom:2pt solid #8B2332;padding:3pt 9pt;margin:2pt 0 3pt 0;font-size:8.5pt;font-style:italic;line-height:1.27}
-.b3-coalition strong{color:#8B2332;font-style:normal}
-.b3-actions{margin:1pt 0 2pt 18pt;padding:0;font-size:8.5pt}
-.b3-actions li{margin-bottom:1pt;line-height:1.27}
-.b3-actions li strong{color:#8B2332}
+.b3-box{background:#F4EEDC;padding:5pt 9pt;margin:3pt 0;border-left:4pt solid #0F2A4A}
+.b3-box .t{font-family:Georgia,serif;font-size:13pt;font-weight:bold;color:#0F2A4A;font-style:italic}
+.b3-steps{display:table;width:100%;border-collapse:separate;border-spacing:4pt 0;margin:3pt 0}
+.b3-step{display:table-cell;width:25%;background:#F4EEDC;padding:4pt 6pt;vertical-align:top;border-top:2pt solid #C79B4C;font-size:8.3pt;line-height:1.28}
+.b3-step .n{font-family:Georgia,serif;font-size:13pt;font-weight:bold;color:#8B2332}
+.b3-step .h{font-weight:bold;color:#0F2A4A;font-size:8.5pt;display:block;margin-bottom:2pt}
 .b3-articles{width:100%;border-collapse:collapse;font-size:8pt;margin:1pt 0}
 .b3-articles td{padding:1.5pt 6pt;border-bottom:0.5pt solid #d8d4ca;vertical-align:top;line-height:1.25}
-.b3-articles td:first-child{font-weight:bold;color:#0F2A4A;width:32%;background:#F4EEDC}
-.b3-byline{margin-top:3pt;padding-top:3pt;border-top:1pt solid #C79B4C;font-size:8pt;line-height:1.3;color:#2A2A2A}
-.b3-byline strong{color:#0F2A4A}
-.b3-byline .b3-ai{font-style:italic;color:#6B6356;font-size:7.5pt}
-
+.b3-articles td:first-child{font-weight:bold;color:#0F2A4A;width:30%;background:#F4EEDC}
+.b3-byline{margin-top:3pt;padding-top:3pt;border-top:1pt solid #C79B4C;font-size:7.8pt;line-height:1.3}
 @media print{
   body{background:white}
-  .print-controls,.print-area .preview-banner,#step1,#step2{display:none!important}
-  .print-area{display:block!important;background:white!important;padding:0!important}
+  .toolbar,#step1,#step2,#reportModal{display:none!important}
+  #preview{display:block!important}
   .page{border:none;box-shadow:none;margin:0;page-break-after:always}
-  .bp{height:11in;max-height:11in;overflow:hidden}
+  .emailpage{display:none!important}
   @page{size:letter;margin:0}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
-.preview-banner{max-width:8.5in;margin:0 auto 14px;padding:8px 14px;
-  background:#fff8e1;border:1px solid #d4a93a;border-radius:5px;
-  font-size:.92em;color:#7a5400;font-family:'Segoe UI',system-ui,sans-serif;
-  text-align:center;font-style:italic}
+input::placeholder{color:#9ca3af;font-style:italic}
 </style>
 </head>
 <body>
 
-<!-- STEP 1 -->
 <div id="step1" class="fw">
-  <h1 class="ft">Semi-Truck Owner-Operator Letter &amp; Brochure Generator</h1>
-  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 4 &mdash; 50 State + 12 National Associations</p>
-  <p class="fs">Generate personalized cover letters and constitutional brochures for trucking associations. Works in any browser. No download required. No account needed.</p>
-  <div class="ctr" style="margin-bottom:12px"><button class="btn bguide" onclick="toggleGuide()">&#128214; User Guide</button></div>
-
-  <!-- USER GUIDE PANEL -->
+  <h1 class="ft">Trucking Association Letter and Brochure Generator</h1>
+  <p style="text-align:center;font-size:12px;color:#6b7280;margin:2px 0 0">Version 12</p>
+  <p class="fs">Write to the 50 state trucking associations and 12 national ones about <em>The Second Monopoly</em>: a one-page letter or an email, and a three-page brochure. One association at a time. Works in any browser. No downloads.</p>
+  <div class="ctr" style="margin-bottom:12px"><button class="btn bguide" onclick="toggleGuide()">User Guide</button></div>
   <div id="guidePanel" class="guide-panel">
     <div class="close-guide"><button class="btn bw" onclick="toggleGuide()" style="padding:4px 14px;font-size:13px">&times; Close Guide</button></div>
-
-    <h2>Background</h2>
-    <p>This tool generates mailing packages for the sixth front in a constitutional campaign to restore the Patent Clause&rsquo;s promise. Owner-operators pay $5,000&ndash;$10,000 for DPF replacements on trucks that could be built without aftertreatment systems if patent-expired engine designs were permitted to enter the public domain as the Constitution requires.</p>
-    <p>The Trump administration&rsquo;s 2025&ndash;2026 actions (DEF sensor removal, Right to Repair guidance, GHG Endangerment Finding rescission) addressed part of the aftertreatment burden &mdash; but every action is guidance that a future EPA administrator can reverse. A Patent Clause court ruling is permanent.</p>
-
-    <h2>What This Tool Generates</h2>
-    <p>For each association you select, the tool builds a mailing package:</p>
+    <h2>What This Tool Is For</h2>
+    <p>Its first aim is to get the book <em>The Second Monopoly</em> published. Each letter asks a trucking association to sign up at the book&rsquo;s page, ask for a review copy, and pass the page to its members. The letter also tells the association what a team of legal AI models found: 20 Supreme Court holdings, from 41 rulings in 15 fields of law, that a ruling could stand on, many of them rulings its lawyers may never have studied. A lawsuit comes later, once the book is in print.</p>
+    <h2>What It Makes</h2>
     <ol>
-      <li><strong>Cover Letter</strong> (1 page) &mdash; personalized with your contact info and the association&rsquo;s leadership name and address. Editable in preview.</li>
-      <li><strong>Constitutional Brochure</strong> (3 pages) &mdash; &ldquo;The Forgotten Half of the Patent Clause: A Trade Association Briefing.&rdquo; Toggle this on or off if you print brochures separately.</li>
+      <li><strong>A cover letter</strong> (1 page), addressed to the association&rsquo;s office. Click its text to edit before printing.</li>
+      <li><strong>A brochure</strong> (3 pages): the argument, the second monopoly and the remedy; the driverless truck and drivers&rsquo; jobs; and what a truck costs, new against brand-new to a patent-expired design, with legal AI, the steps and the book.</li>
     </ol>
-
-    <h2>How to Use</h2>
+    <h2>How to Use It</h2>
     <ol>
-      <li><strong>Open this HTML file</strong> by double-clicking it. Works in any browser. No internet required.</li>
-      <li><strong>Enter your information</strong> and click &ldquo;Save My Info.&rdquo;</li>
-      <li><strong>Click Continue</strong> to proceed to association selection.</li>
-      <li><strong>Choose State or National</strong> level using the radio buttons, then pick an association from the dropdown. Name, address, and leadership auto-fill.</li>
-      <li><strong>Optionally edit</strong> the leadership name, title, or address fields if you have more current information.</li>
-      <li><strong>Use the Google Search link</strong> to verify the address before printing.</li>
-      <li><strong>Click Preview &amp; Print</strong>. Pages display on screen for review. Use the Print / Save as PDF button or Ctrl+P / Cmd+P to print.</li>
+      <li>Enter your name, email, address and phone, and click &ldquo;Save My Info for Next Time.&rdquo;</li>
+      <li>Choose a printed letter or an email, then State or National, then an association. The office title, address and any email fill in from the tool&rsquo;s data, checked December 12, 2026.</li>
+      <li>A leader&rsquo;s name is optional. Leave it blank and the letter goes to the office (&ldquo;Office of the President&rdquo;, &ldquo;Dear President,&rdquo;). Type a name you have confirmed and the letter reads &ldquo;Dear Kendra Hems,&rdquo;.</li>
+      <li>Use the Google links to confirm the address, the name or the email. A &#9888; marks an association whose details could not be confirmed; call before mailing.</li>
+      <li>Click Preview. For a letter, print all five pages. For an email, click Copy email, paste it into your message, and attach the PDF from &ldquo;Save brochure as PDF.&rdquo;</li>
     </ol>
-
-    <h2>Editing the Cover Letter</h2>
-    <p>The cover letter is <strong>fully editable</strong> in preview. Click anywhere on the letter text to customize it before printing.</p>
-
-    <h2>Brochure Toggle</h2>
-    <p>If you print brochures professionally on color paper, uncheck &ldquo;Include brochure pages&rdquo; to generate cover letters only (1 page instead of 4).</p>
-
-    <h2>Reporting Errors</h2>
-    <p>If you find a data error (wrong address, incorrect leader name, etc.), use the &ldquo;Report an Error&rdquo; section that appears when you select an association. The buttons there copy the association&rsquo;s details to your clipboard or open a pre-filled email to Roleigh Martin at roleigh@pobox.com.</p>
-
-    <h2>Printing Tips</h2>
-    <p>Set Margins to &ldquo;None,&rdquo; enable &ldquo;Background graphics,&rdquo; and use US Letter paper. The cover letter layout is window-envelope friendly &mdash; fold in thirds and the recipient address shows through a #10 window envelope.</p>
+    <h2>Letter or Email</h2>
+    <p>A printed letter shows no web addresses: the article carries an asterisk, and a footnote says &ldquo;* Email me for the link.&rdquo; An email has the links built in. Where the data lists two emails, a box lets you pick one, or both.</p>
+    <h2>Data</h2>
+    <p>The associations come from the workbook Trucking_Associations_vN.xlsx. It holds no leader names: a new leader takes over the same office. To report a wrong address, use &ldquo;Report data error&rdquo; and email the text to RoleighMartin@proton.me.</p>
+    <h2>Printing</h2>
+    <p>Set margins to None, turn on Background graphics, and use US Letter paper.</p>
   </div>
 
   <div class="st">Your Information</div>
   <div class="row2">
-    <div class="fld"><label>Your Name <span class="req">*</span></label><input id="s1N"></div>
-    <div class="fld"><label>Your Email <span class="req">*</span></label><input id="s1E" type="email"></div>
+    <div class="fld"><label>Your Name <span class="req">*</span></label><input id="s1N" placeholder="John Smith"></div>
+    <div class="fld"><label>Your Email <span class="req">*</span></label><input id="s1E" type="email" placeholder="JohnSmith@domain.com"></div>
   </div>
-  <div class="fld"><label>Your Full Address (one line) <span class="req">*</span></label><input id="s1A" placeholder="123 Main St, City, ST 00000"></div>
-  <div class="fld"><label>Your Phone Number <span class="req">*</span></label><input id="s1P"></div>
-  <div class="ctr" style="margin-top:12px"><button class="btn bgrn" onclick="saveInfo()">&#128190; Save My Info for Next Time</button></div>
+  <div class="fld"><label>Your Full Address (one line) <span class="req">*</span></label><input id="s1A" placeholder="123 Main Street, Any City, ST 12345"></div>
+  <div class="fld"><label>Your Phone Number <span class="req">*</span></label><input id="s1P" placeholder="555-123-4567"></div>
+  <div class="ctr" style="margin-top:12px"><button class="btn bgrn" onclick="saveInfo()">Save My Info for Next Time</button></div>
   <div id="s1m"></div>
   <p class="note ctr" style="margin-top:4px">Stores your details in this browser so you never retype them.</p>
   <div style="border-top:2px solid #1a3a5c;margin-top:24px;padding-top:20px" class="ctr">
@@ -229,537 +147,259 @@ h1.ft{font-size:22px;color:#1a3a5c;font-family:Georgia,serif;text-align:center;m
   <div id="s1e"></div>
 </div>
 
-<!-- STEP 2 -->
 <div id="step2" class="fw" style="display:none">
   <h1 class="ft">Select a Trucking Association</h1>
-  <p class="fs">Choose State or National level, then pick an association. Name, address, and leadership auto-fill. Review and edit before generating.</p>
   <div class="ctr" style="margin-bottom:12px"><button class="btn bw" onclick="goStep1()" style="padding:6px 16px;font-size:13px">&larr; Edit My Info</button></div>
+  <div class="st">What Are You Sending?</div>
+  <div style="margin-bottom:10px;font-size:14px"><label style="margin-right:18px"><input type="radio" name="outMode" value="letter" checked onchange="onMode()"> A printed letter by mail</label><label><input type="radio" name="outMode" value="email" onchange="onMode()"> An email</label><div style="font-size:12px;color:#6b7280;margin-top:3px">A printed letter shows no web addresses: items that need a link get an asterisk and a footnote, &ldquo;* Email me for the links.&rdquo; An email has the links built in.</div></div>
   <div class="otsel">
-    <label><input type="radio" name="orgLevel" value="state" checked> State Trucking Associations (50)</label>
-    <label><input type="radio" name="orgLevel" value="national"> National Trucking Associations (12)</label>
+    <label><input type="radio" name="orgLevel" value="State" checked onchange="onLevel()"> State associations (50)</label>
+    <label><input type="radio" name="orgLevel" value="National" onchange="onLevel()"> National associations (12)</label>
   </div>
-  <div class="st">Association</div>
-  <div class="fld"><label>Select Association <span class="req">*</span></label><select id="s2O" onchange="onOrg()"><option value="">&mdash; Select Association &mdash;</option></select></div>
+  <div class="fld"><label>Association <span class="req">*</span></label><select id="s2O" onchange="onOrg()"><option value="">&mdash; Select Association &mdash;</option></select></div>
   <div id="orgPanel" style="display:none">
     <div class="st">Recipient</div>
     <div id="autoFillMsg"></div>
     <div class="row2">
-      <div class="fld"><label>Title <span class="req">*</span></label><input id="s2LT" placeholder="e.g. Executive Vice President"></div>
-      <div class="fld"><label>Full Name <span class="req">*</span></label><input id="s2LN" placeholder="e.g. Todd Spencer"></div>
+      <div class="fld"><label>Office Title <span class="req">*</span></label><input id="s2LT" placeholder="e.g. President, Executive Director"></div>
+      <div class="fld"><label>Leader&rsquo;s Name <span style="font-weight:400;color:#6b7280">(optional)</span></label><input id="s2LN" placeholder="Leave blank to address the letter to the office"><a class="vfylink" id="nameLookupLink" href="#" target="_blank" rel="noopener">&#128269; Look up name on Google &rarr;</a></div>
     </div>
-    <div id="vfyNameBox" style="margin-top:2px;margin-bottom:8px"></div>
+    <div class="fld" id="emailFld" style="display:none"><label>Association&rsquo;s Email Address <span style="font-weight:400;color:#6b7280">(optional)</span></label><input id="s2EM" placeholder="Paste the association&rsquo;s email address"><div id="emailPick" style="display:none;margin-top:6px"><label style="font-size:13px">Two emails are on file. Send to:</label><select id="s2EMsel" onchange="onEmailPick()"></select></div><div id="emailNote" style="font-size:12px;color:#6b7280;margin-top:4px"></div><a class="vfylink" id="emailLookupLink" href="#" target="_blank" rel="noopener">&#128269; Look up email on Google &rarr;</a></div>
     <div class="fld"><label>Address Line 1 <span class="req">*</span></label><input id="s2A1"></div>
     <div class="fld"><label>Address Line 2 (City, State ZIP) <span class="req">*</span></label><input id="s2A2"></div>
-    <div id="vfyBox" style="margin-top:4px"></div>
-    <div id="errTrigger" style="margin-top:4px;font-size:12px;display:none">
-      <span style="color:#888;margin-right:4px">|</span>
-      <button type="button" class="vfylink" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit" onclick="openReportModal()">&#9993;&#65039; Report data error (copy to clipboard)</button>
-    </div>
+    <div id="vfyBox"></div>
+    <div style="margin-top:4px;font-size:12px"><button type="button" class="vfylink" style="background:none;border:none;padding:0;cursor:pointer;font-family:inherit" onclick="openReportModal()">&#9993;&#65039; Report data error (copy to clipboard)</button></div>
   </div>
-
-  <div class="chktog" style="margin-top:18px">
-    <label><input type="checkbox" id="inclBroch" checked> Include brochure pages (3 pages per association)</label>
-  </div>
-  <div class="ctr" style="margin-top:16px">
-    <button class="btn bn" style="font-size:17px;padding:14px 36px" onclick="printOne()">&#128196; Preview &amp; Print This Association &rarr;</button>
-  </div>
+  <div class="ctr" style="margin-top:16px"><button class="btn bn" id="genBtn" onclick="printOne()">Preview &amp; Print (5 pages)</button></div>
   <div id="s2m"></div>
 </div>
 
-<!-- PRINT CONTROLS (fixed top-left, shown during preview) -->
-<div class="print-controls" id="printControls">
-  <button onclick="backToS2()">&larr; Back to association selection</button>
-  <button class="pc-primary" onclick="window.print()">&#128424; Print / Save as PDF</button>
-  <span class="editable-note">Click cover letter text to edit before printing</span>
+<div id="preview" style="display:none">
+  <div class="toolbar">
+    <button class="btn bw" onclick="backToS2()">&larr; Back</button>
+    <button class="btn bred" id="printBtn" onclick="doPrint()">&#128424; Print / Save as PDF</button>
+    <button class="btn bn" id="copyEmailBtn" onclick="copyEmail()" style="display:none">&#128203; Copy email</button>
+    <button class="btn bw" id="copySubjBtn" onclick="copySubject()" style="display:none">Copy subject</button>
+    <span class="th" id="copyStatusE" style="opacity:1"></span>
+    <span class="th" id="pgInfo"></span>
+    <span class="th" style="opacity:1;font-style:italic">The letter is editable: click to edit</span>
+  </div>
+  <div id="printArea"></div>
 </div>
 
-<!-- PRINT AREA -->
-<div class="print-area" id="printArea">
-  <div class="preview-banner" id="previewBanner"></div>
-  <div id="printPages"></div>
-</div>
-
-<!-- REPORT DATA ERROR MODAL -->
 <div id="reportModal" style="display:none;position:fixed;inset:0;background:rgba(10,37,64,.7);z-index:9999;overflow-y:auto;padding:30px 14px">
-  <div style="max-width:560px;width:100%;margin:0 auto;background:#fff;border-radius:8px;padding:24px 28px;font-size:14px;font-family:'Segoe UI',system-ui,sans-serif">
-    <h3 style="margin:0 0 10px;color:#1a3a5c;font-family:Georgia,serif">&#128203; Trucking Association Data Error Report</h3>
-    <p style="margin:0 0 10px;font-size:13px;color:#666">Review or edit the text below, then copy and paste into an email to <strong>roleigh@pobox.com</strong>.</p>
-    <textarea id="reportText" style="width:100%;height:240px;font-family:'Courier New',monospace;font-size:13px;padding:10px;border:1px solid #d1d5db;border-radius:5px;background:#fafaf7;resize:vertical;line-height:1.4"></textarea>
+  <div style="max-width:560px;width:100%;margin:0 auto;background:#fff;border-radius:8px;padding:24px 28px;font-size:14px">
+    <h3 style="margin:0 0 10px;color:#1a3a5c;font-family:Georgia,serif">Trucking Association Data Error Report</h3>
+    <p style="margin:0 0 10px;font-size:13px;color:#666">Review or edit the text below, then copy it into an email to <strong>RoleighMartin@proton.me</strong>.</p>
+    <textarea id="reportText" style="width:100%;height:240px;font-family:'Courier New',monospace;font-size:13px;padding:10px;border:1px solid #d1d5db;border-radius:5px"></textarea>
     <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end;align-items:center">
       <span id="copyStatus" style="font-size:13px;color:#27ae60;margin-right:auto"></span>
-      <button type="button" class="btn bgrn" style="padding:8px 18px;font-size:14px" onclick="doCopyReport()">&#128203; Copy to Clipboard</button>
+      <button type="button" class="btn bgrn" style="padding:8px 18px;font-size:14px" onclick="doCopyReport()">Copy to Clipboard</button>
       <button type="button" class="btn bw" style="padding:8px 18px;font-size:14px" onclick="closeReportModal()">Close</button>
     </div>
   </div>
 </div>
 
 <script>
-// ==================== ORG DATA (50 State + 12 National) ====================
-var STATE_ORGS=[
-{st:'AL',name:'Alabama Trucking Association',title:'President & CEO',leader:'Frank Filgo',addr1:'7550 Halcyon Pointe Dr',addr2:'Montgomery, AL 36117-6921',phone:'(334) 834-3983',web:'alabamatrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Filgo'},
-{st:'AK',name:'Alaska Trucking Association',title:'CEO & President',leader:'Jamie Benson',addr1:'3443 Minnesota Dr',addr2:'Anchorage, AK 99503-3649',phone:'(907) 222-5480',web:'aktrucks.org',green:true,verified:'USPS-valid',salute:'Mr. Benson'},
-{st:'AZ',name:'Arizona Trucking Association',title:'President & CEO',leader:'Tony Bradley',addr1:'7500 W Madison St',addr2:'Tolleson, AZ 85353-3102',phone:'(602) 850-6000',web:'arizonatrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Bradley'},
-{st:'AR',name:'Arkansas Trucking Association',title:'President',leader:'Shannon Newton',addr1:'1401 W Capitol Ave Ste 185',addr2:'Little Rock, AR 72201-2927',phone:'(501) 372-3462',web:'arkansastrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Newton'},
-{st:'CA',name:'California Trucking Association',title:'CEO',leader:'Eric Sauer',addr1:'4148 E Commerce Way',addr2:'Sacramento, CA 95834-9679',phone:'(916) 373-3500',web:'caltrux.org',green:true,verified:'USPS-valid',salute:'Mr. Sauer'},
-{st:'CO',name:'Colorado Motor Carriers Association',title:'President',leader:'Greg Fulton',addr1:'4060 Elati St',addr2:'Denver, CO 80216-4814',phone:'(303) 433-3375',web:'cmca.com',green:true,verified:'USPS-valid',salute:'Mr. Fulton'},
-{st:'CT',name:'Motor Transport Association of Connecticut',title:'President',leader:'John Blair',addr1:'60 Forest St',addr2:'Hartford, CT 06105-3204',phone:'(860) 520-4455',web:'mtac.us',green:false,verified:'USPS-valid (missing suite)',salute:'Mr. Blair'},
-{st:'DE',name:'Delaware Motor Transport Association',title:'Executive Director',leader:'M. Lee Derrickson',addr1:'445 Pear St',addr2:'Dover, DE 19904-2926',phone:'(302) 672-7763',web:'delawaretrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Derrickson'},
-{st:'FL',name:'Florida Trucking Association',title:'President & CEO',leader:'Alix Miller',addr1:'350 E College Ave',addr2:'Tallahassee, FL 32301-1522',phone:'(850) 222-9900',web:'fltrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Miller'},
-{st:'GA',name:'Georgia Motor Trucking Association',title:'President & CEO',leader:'Seth Millican',addr1:'2060 Franklin Way SE Ste 200',addr2:'Marietta, GA 30067-8706',phone:'(770) 444-9771',web:'gmta.org',green:true,verified:'USPS-valid',salute:'Mr. Millican'},
-{st:'HI',name:'Hawaii Transportation Association',title:'Managing Director',leader:'Gareth Sakakida',addr1:'2850 Paa St Ste 204',addr2:'Honolulu, HI 96819-4431',phone:'(808) 833-6628',web:'htahawaii.org',green:true,verified:'USPS-valid',salute:'Mr. Sakakida'},
-{st:'ID',name:'Idaho Trucking Association',title:'President & CEO',leader:'Allen Hodges',addr1:'3405 E Overland Rd Ste 175',addr2:'Meridian, ID 83642-5112',phone:'(208) 342-3521',web:'idtrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Hodges'},
-{st:'IL',name:'Illinois Trucking Association',title:'Executive Director',leader:'Matt Hart',addr1:'7000 S Adams St Ste 130',addr2:'Willowbrook, IL 60527-7565',phone:'(217) 789-6017',web:'iltrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Hart'},
-{st:'IN',name:'Indiana Motor Truck Association',title:'President & CEO',leader:'Gary Langston',addr1:'1 N Capitol Ave Ste 580',addr2:'Indianapolis, IN 46204-2026',phone:'(317) 634-9235',web:'intrucking.org',green:false,verified:'USPS-valid (suite ignored)',salute:'Mr. Langston'},
-{st:'IA',name:'Iowa Motor Truck Association',title:'President & CEO',leader:'Brenda Neville',addr1:'717 E Court Ave Ste A',addr2:'Des Moines, IA 50309-4934',phone:'(515) 244-5193',web:'iowamotortruck.com',green:true,verified:'USPS-valid',salute:'Mr. Neville'},
-{st:'KS',name:'Kansas Motor Carriers Association',title:'Executive Director',leader:'Tom Whitaker',addr1:'2900 SW Topeka Blvd',addr2:'Topeka, KS 66611-2655',phone:'(785) 267-1641',web:'kmca.org',green:false,verified:'USPS-valid (missing suite)',salute:'Mr. Whitaker'},
-{st:'KY',name:'Kentucky Trucking Association',title:'President',leader:'Rick Taylor',addr1:'512 Capital Ave',addr2:'Frankfort, KY 40601-2839',phone:'(502) 227-0848',web:'kytrucking.net',green:true,verified:'USPS-valid',salute:'Mr. Taylor'},
-{st:'LA',name:'Louisiana Motor Transport Association',title:'Executive Director',leader:'Renee Amar',addr1:'4838 Bennington Ave',addr2:'Baton Rouge, LA 70808-3115',phone:'(225) 928-5682',web:'lmta.la',green:true,verified:'USPS-valid',salute:'Mr. Amar'},
-{st:'ME',name:'Maine Motor Transport Association',title:'President & CEO',leader:'Brian Parke',addr1:'142 Whitten Rd',addr2:'Augusta, ME 04330-6021',phone:'(207) 623-4128',web:'mmta.com',green:true,verified:'USPS-valid',salute:'Mr. Parke'},
-{st:'MD',name:'Maryland Motor Truck Association',title:'President & CEO',leader:'Louis Campion',addr1:'3000 Washington Blvd',addr2:'Baltimore, MD 21230-1026',phone:'(410) 644-4600',web:'mdtrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Campion'},
-{st:'MA',name:'Massachusetts Motor Transportation Association',title:'Executive Director',leader:'Anne Lynch',addr1:'10 Liberty Sq Ste 4',addr2:'Boston, MA 02109-5808',phone:'',web:'masstrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Lynch'},
-{st:'MI',name:'Michigan Trucking Association',title:'Executive Director',leader:'Mickey Blashfield',addr1:'1131 Centennial Way Ste 100',addr2:'Lansing, MI 48917-8250',phone:'(517) 321-1951',web:'mitrucking.org',green:false,verified:'USPS-valid (suite ignored)',salute:'Mr. Blashfield'},
-{st:'MN',name:'Minnesota Trucking Association',title:'President',leader:'John Hausladen',addr1:'2515 Wabash Ave Ste 100',addr2:'Saint Paul, MN 55114-1058',phone:'(651) 646-7351',web:'mntrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Hausladen'},
-{st:'MS',name:'Mississippi Trucking Association',title:'President',leader:'Hal Miller',addr1:'808 N President St',addr2:'Jackson, MS 39202-2560',phone:'(601) 354-0616',web:'mstrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Miller'},
-{st:'MO',name:'Missouri Trucking Association',title:'President & CEO',leader:'Tom Crawford',addr1:'102 E High St',addr2:'Jefferson City, MO 65101-2960',phone:'(573) 634-3388',web:'motrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Crawford'},
-{st:'MT',name:'Motor Carriers of Montana',title:'CEO',leader:'Duane Williams',addr1:'501 N Sanders St Ste 200',addr2:'Helena, MT 59601-4553',phone:'(406) 442-6600',web:'mttrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Williams'},
-{st:'NE',name:'Nebraska Trucking Association',title:'President',leader:'Bob Digestine',addr1:'4820 Van Dorn St Ste 1',addr2:'Lincoln, NE 68506-4733',phone:'(402) 476-8504',web:'nebraskatrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Digestine'},
-{st:'NV',name:'Nevada Trucking Association',title:'CEO',leader:'Paul Enos',addr1:'8745 Technology Way Ste E',addr2:'Reno, NV 89521-3852',phone:'(775) 673-6111',web:'nevadatrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Enos'},
-{st:'NH',name:'New Hampshire Motor Transport Association',title:'President',leader:'Joe Sculley',addr1:'19 Henniker St',addr2:'Concord, NH 03301-8528',phone:'(603) 224-0051',web:'nhmta.org',green:false,verified:'Web-corrected',salute:'Mr. Sculley'},
-{st:'NJ',name:'New Jersey Motor Truck Association',title:'President (Board)',leader:'Mike Ravallo',addr1:'160 Tices Ln',addr2:'East Brunswick, NJ 08816-2016',phone:'(732) 254-5000',web:'njtrucks.wildapricot.org',green:false,verified:'USPS-valid (missing suite)',salute:'Mr. Ravallo'},
-{st:'NM',name:'New Mexico Trucking Association',title:'Managing Director',leader:'Johnny Johnson',addr1:'P.O. Box 35609',addr2:'Albuquerque, NM 87176',phone:'(505) 884-5575',web:'nmtrucking.org',green:false,verified:'Smarty invalid - verify by phone',salute:'Mr. Johnson'},
-{st:'NY',name:'Trucking Association of New York',title:'President',leader:'Kendra Hems',addr1:'3 Corporate Drive, Suite 101',addr2:'Clifton Park, NY 12065',phone:'(518) 458-9696',web:'nytrucks.org',green:true,verified:'USPS-valid',salute:'Ms. Hems'},
-{st:'NC',name:'North Carolina Trucking Association',title:'President & CEO',leader:'Ben Greenberg',addr1:'P.O. Box 2486',addr2:'Raleigh, NC 27602',phone:'(919) 834-0387',web:'nctrucking.com',green:false,verified:'Smarty invalid - verify by phone',salute:'Mr. Greenberg'},
-{st:'ND',name:'North Dakota Motor Carriers Association',title:'Administrator',leader:'Kacey Heidrich',addr1:'1937 E Capitol Ave',addr2:'Bismarck, ND 58501-2373',phone:'(701) 223-2700',web:'ndmca.org',green:false,verified:'USPS-valid (missing suite)',salute:'Ms. Heidrich'},
-{st:'OH',name:'Ohio Trucking Association',title:'President & CEO',leader:'Thomas Balzer',addr1:'50 W Broad St Ste 1133',addr2:'Columbus, OH 43215-5945',phone:'(614) 221-5375',web:'ohiotrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Balzer'},
-{st:'OK',name:'Oklahoma Trucking Association',title:'President & CEO',leader:'Jim Newport',addr1:'7201 N Classen Blvd',addr2:'Oklahoma City, OK 73116-7100',phone:'(405) 843-9488',web:'oktrucking.org',green:false,verified:'USPS-valid (missing suite)',salute:'Mr. Newport'},
-{st:'OR',name:'Oregon Trucking Associations',title:'President & CEO',leader:'Jana Jarvis',addr1:'4005 SE Naef Rd',addr2:'Portland, OR 97267-5617',phone:'(503) 666-1591',web:'ortrucking.org',green:true,verified:'USPS-valid',salute:'Ms. Jarvis'},
-{st:'PA',name:'Pennsylvania Motor Truck Association',title:'President & CEO',leader:'Rebecca Oyler',addr1:'910 Linda Ln',addr2:'Camp Hill, PA 17011-6401',phone:'(717) 761-7122',web:'pmta.org',green:true,verified:'USPS-valid',salute:'Ms. Oyler'},
-{st:'RI',name:'Rhode Island Trucking Association',title:'President & CEO',leader:'Chris Maxwell',addr1:'10 Orms St Ste 310',addr2:'Providence, RI 02904-7814',phone:'(401) 729-3600',web:'ritrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Maxwell'},
-{st:'SC',name:'South Carolina Trucking Association',title:'President & CEO',leader:'Rick Todd',addr1:'2425 Devine St',addr2:'Columbia, SC 29205-2405',phone:'(803) 799-4306',web:'sctrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Todd'},
-{st:'SD',name:'South Dakota Trucking Association',title:'President',leader:'Myron Rau',addr1:'PO Box 89008',addr2:'Sioux Falls, SD 57109-9008',phone:'(605) 334-8871',web:'southdakotatrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Rau'},
-{st:'TN',name:'Tennessee Trucking Association',title:'President',leader:'Dave Huneryager',addr1:'4531 Trousdale Dr',addr2:'Nashville, TN 37204-4513',phone:'(615) 777-2882',web:'tntrucking.org',green:true,verified:'USPS-valid',salute:'Mr. Huneryager'},
-{st:'TX',name:'Texas Trucking Association',title:'President & CEO',leader:'John Esparza',addr1:'700 E 11th St',addr2:'Austin, TX 78701-2623',phone:'(512) 478-2541',web:'texastrucking.com',green:false,verified:'USPS-valid (missing suite)',salute:'Mr. Esparza'},
-{st:'UT',name:'Utah Trucking Association',title:'Executive Director',leader:'Rick Clasby',addr1:'1051 E 3900 South',addr2:'Salt Lake City, UT 84124',phone:'(801) 262-7555',web:'utahtrucking.com',green:false,verified:'Smarty invalid - verify by phone',salute:'Mr. Clasby'},
-{st:'VT',name:'Vermont Truck & Bus Association',title:'Executive Director',leader:'Joe Sculley',addr1:'192 S Main St',addr2:'Barre, VT 05641',phone:'(603) 224-0051',web:'vtba.org',green:false,verified:'Web-corrected',salute:'Mr. Sculley'},
-{st:'VA',name:'Virginia Trucking Association',title:'President',leader:'Dale Bennett',addr1:'4821 Bethlehem Rd Ste 101',addr2:'Richmond, VA 23230-2526',phone:'(804) 355-5371',web:'vatrucking.org',green:false,verified:'USPS-valid (suite ignored)',salute:'Mr. Bennett'},
-{st:'WA',name:'Washington Trucking Associations',title:'President & CEO',leader:'Sheri Call',addr1:'2323 W Valley Hwy N, Suite 101',addr2:'Auburn, WA 98001',phone:'(253) 838-1650',web:'watrucking.org',green:false,verified:'NEEDS PHONE VERIFY (moved Jan 2026)',salute:'Ms. Call'},
-{st:'WV',name:'West Virginia Trucking Association',title:'President',leader:'Jan Vineyard',addr1:'2001 Quarrier St',addr2:'Charleston, WV 25311-2212',phone:'(304) 345-4614',web:'wvtrucking.com',green:true,verified:'USPS-valid',salute:'Mr. Vineyard'},
-{st:'WI',name:'Wisconsin Motor Carriers Association',title:'President',leader:'Neal Kedzie',addr1:'562 Grand Canyon Dr',addr2:'Madison, WI 53719-1033',phone:'(608) 833-8200',web:'witruck.org',green:true,verified:'USPS-valid',salute:'Mr. Kedzie'},
-{st:'WY',name:'Wyoming Trucking Association',title:'President',leader:'Sheila Foertsch',addr1:'P.O. Box 1909',addr2:'Casper, WY 82602',phone:'(307) 234-1579',web:'wytruck.org',green:false,verified:'Smarty invalid - verify by phone',salute:'Ms. Foertsch'}
-];
-
-var NATL_ORGS=[
-{st:'USA',name:'OOIDA',title:'Executive VP',leader:'Todd Spencer',addr1:'1 NW Ooida Dr',addr2:'Grain Valley, MO 64029-7903',phone:'(816) 229-5791',web:'',green:true,verified:'USPS-valid',salute:'Mr. Spencer'},
-{st:'USA',name:'NASTC',title:'Leadership',leader:'',addr1:'2054 Nashville Pike',addr2:'Gallatin, TN 37066',phone:'(800) 264-8580',web:'',green:true,verified:'USPS-valid',salute:'NASTC Leadership'},
-{st:'USA',name:'NAIT',title:'Leadership',leader:'',addr1:'PO Box 901606',addr2:'Kansas City, MO 64190',phone:'(800) 624-8104',web:'',green:false,verified:'USPS-valid (suite ignored)',salute:'NAIT Leadership'},
-{st:'USA',name:'AITA',title:'Leadership',leader:'',addr1:'PO Box 1250',addr2:'Clinton, MS 39060-1250',phone:'',web:'',green:true,verified:'USPS-valid',salute:'AITA Leadership'},
-{st:'USA',name:'Truckers Service Association',title:'Executive Director',leader:'Bill Webb',addr1:'PO Box 92777',addr2:'Southlake, TX 76092-0777',phone:'(214) 205-7495',web:'',green:true,verified:'USPS-valid',salute:'Mr. Webb'},
-{st:'USA',name:'WSTA',title:'Leadership',leader:'',addr1:'334 N Euclid Ave',addr2:'Upland, CA 91786-6031',phone:'(909) 982-9898',web:'',green:true,verified:'USPS-valid',salute:'WSTA Leadership'},
-{st:'USA',name:'Mid-West Truckers Association',title:'Leadership',leader:'',addr1:'2727 N Dirksen Pkwy',addr2:'Springfield, IL 62702-1407',phone:'(217) 525-0310',web:'',green:true,verified:'USPS-valid',salute:'Mid-West Truckers Association Leadership'},
-{st:'USA',name:'National Owner Operators Association (TNOOA)',title:'President & CEO',leader:'Michael Boston',addr1:'6143 186th St',addr2:'Fresh Meadows, NY 11365-2710',phone:'(646) 271-8288',web:'',green:true,verified:'USPS-valid',salute:'Mr. Boston'},
-{st:'USA',name:'American Association of Owner Operators',title:'CEO',leader:'David Huff',addr1:'1230 S Hurstbourne Pkwy Ste 220',addr2:'Louisville, KY 40222-5757',phone:'(888) 652-0590',web:'',green:true,verified:'USPS-valid',salute:'Mr. Huff'},
-{st:'USA',name:'NorthAmerican Transportation Association',title:'President & CEO',leader:'Wayne Schooling',addr1:'680 W Nye Ln Ste 201',addr2:'Carson City, NV 89703-1500',phone:'(800) 805-0040',web:'',green:true,verified:'USPS-valid',salute:'Mr. Schooling'},
-{st:'USA',name:'Small Business in Transportation Coalition',title:'Executive Director',leader:'James Lamb',addr1:'1775 I St NW Ste 1150',addr2:'Washington, DC 20006',phone:'(202) 587-2751',web:'',green:true,verified:'USPS-valid',salute:'Mr. Lamb'},
-{st:'USA',name:'United Truckers Association',title:'Leadership',leader:'',addr1:'1575 Heritage Dr Ste 103',addr2:'McKinney, TX 75069-3386',phone:'(704) 234-6005',web:'',green:true,verified:'USPS-valid',salute:'United Truckers Association Leadership'}
-];
-
-var orgLevel='state';
-
-function getActiveOrgs(){return orgLevel==='state'?STATE_ORGS:NATL_ORGS;}
-
-// ==================== INIT ====================
-
+// === ASSOCIATION DATA (from Trucking_Associations_v1.xlsx, checked Dec 12, 2026; no leader names) ===
+var ASSOC=[{"lv":"State","st":"AL","n":"Alabama Trucking Association","t":"President & CEO","a1":"P.O. Box 242337","a2":"Montgomery, AL 36124","ph":"(334) 834-3983","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"alabamatrucking.org","note":""},{"lv":"State","st":"AK","n":"Alaska Trucking Association","t":"President & CEO","a1":"3443 Minnesota Drive","a2":"Anchorage, AK 99503","ph":"(907) 222-5480","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"aktrucks.org","note":""},{"lv":"State","st":"AZ","n":"Arizona Trucking Association","t":"President & CEO","a1":"7500 West Madison Street","a2":"Tolleson, AZ 85353","ph":"(602) 850-6000","em":[["info@AzTrucking.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"aztrucking.com","note":""},{"lv":"State","st":"AR","n":"Arkansas Trucking Association","t":"President","a1":"P.O. Box 3476","a2":"Little Rock, AR 72203","ph":"(501) 372-3462","em":[["getinfo@arkansastrucking.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"arkansastrucking.com","note":""},{"lv":"State","st":"CA","n":"California Trucking Association","t":"CEO","a1":"4148 E. Commerce Way","a2":"Sacramento, CA 95834","ph":"(916) 373-3500","em":[["membership@caltrux.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"caltrux.org","note":""},{"lv":"State","st":"CO","n":"Colorado Motor Carriers Association","t":"President","a1":"4060 Elati St","a2":"Denver, CO 80216","ph":"(303) 433-3375","em":[["office@cmca.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"cmca.com","note":""},{"lv":"State","st":"CT","n":"Motor Transport Association of Connecticut","t":"President","a1":"60 Forest Street","a2":"Hartford, CT 06105","ph":"(860) 520-4455","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"mtac.us","note":""},{"lv":"State","st":"DE","n":"Delaware Motor Transport Association","t":"Executive Director","a1":"445 Pear St","a2":"Dover, DE 19904-2926","ph":"(302) 672-7763","em":[],"ok":false,"chk":"Not rechecked: home page shows no address Dec 12, 2026","src":"delawaretrucking.org","note":""},{"lv":"State","st":"FL","n":"Florida Trucking Association","t":"President & CEO","a1":"350 E. College Ave.","a2":"Tallahassee, FL 32301","ph":"(850) 222-9900","em":[["info@floridatrucking.org","O"],["alix@floridatrucking.org","N"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"floridatrucking.org","note":""},{"lv":"State","st":"GA","n":"Georgia Trucking Association","t":"President & CEO","a1":"269 Roswell St., Ste. 300","a2":"Marietta, GA 30060","ph":"(770) 444-9771","em":[["info@gatrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"gatrucking.org","note":""},{"lv":"State","st":"HI","n":"Hawaii Transportation Association","t":"Managing Director","a1":"P.O. Box 30166","a2":"Honolulu, HI 96820","ph":"(808) 833-6628","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"htahawaii.org","note":""},{"lv":"State","st":"ID","n":"Idaho Trucking Association","t":"President & CEO","a1":"3405 E Overland Rd Ste 175","a2":"Meridian, ID 83642-5112","ph":"(208) 342-3521","em":[["office@idtrucking.org","O"],["allenh@idtrucking.org","N"]],"ok":false,"chk":"Email checked Dec 12, 2026; address kept from app","src":"idtrucking.org","note":""},{"lv":"State","st":"IL","n":"Illinois Trucking Association","t":"Executive Director","a1":"2250 S. Chicago St., Suite 201","a2":"Joliet, IL 60436","ph":"(217) 789-6017","em":[["matt@iltrucking.org","N"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"iltrucking.org","note":""},{"lv":"State","st":"IN","n":"Indiana Motor Truck Association","t":"President & CEO","a1":"143 W Market St, Suite 600B","a2":"Indianapolis, IN 46204","ph":"(317) 634-9235","em":[["info@intrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"intrucking.org","note":""},{"lv":"State","st":"IA","n":"Iowa Motor Truck Association","t":"President & CEO","a1":"717 East Court Ave.","a2":"Des Moines, IA 50309","ph":"(515) 244-5193","em":[["imta@iowamotortruck.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"iowamotortruck.com","note":""},{"lv":"State","st":"KS","n":"Kansas Motor Carriers Association","t":"Executive Director","a1":"2900 SW Topeka Blvd.","a2":"Topeka, KS 66611","ph":"(785) 267-1641","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"kmca.org","note":""},{"lv":"State","st":"KY","n":"Kentucky Trucking Association","t":"President","a1":"512 Capital Ave","a2":"Frankfort, KY 40601-2839","ph":"(502) 227-0848","em":[["info@kytrucking.net","O"]],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"kytrucking.net","note":""},{"lv":"State","st":"LA","n":"Louisiana Motor Transport Association","t":"Executive Director","a1":"325 Florida St","a2":"Baton Rouge, LA 70801","ph":"(225) 928-5682","em":[["lmta@lmta.la","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"lmta.la","note":""},{"lv":"State","st":"ME","n":"Maine Motor Transport Association","t":"President & CEO","a1":"P.O. Box 857","a2":"Augusta, ME 04332-0857","ph":"(207) 623-4128","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"mmta.com","note":""},{"lv":"State","st":"MD","n":"Maryland Motor Truck Association","t":"President & CEO","a1":"3000 Washington Blvd","a2":"Baltimore, MD 21230-1026","ph":"(410) 644-4600","em":[["louis@mdtrucking.org","N"]],"ok":false,"chk":"Phone checked Dec 12, 2026; address kept from app","src":"mdtrucking.org","note":""},{"lv":"State","st":"MA","n":"Trucking Association of Massachusetts","t":"Executive Director","a1":"5 Essex Green, Suite 11E","a2":"Peabody, MA 01960","ph":"","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"masstrucking.org","note":""},{"lv":"State","st":"MI","n":"Michigan Trucking Association","t":"Executive Director","a1":"1131 Centennial Way","a2":"Lansing, MI 48917","ph":"(517) 321-1951","em":[["info@mitrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"mitrucking.org","note":""},{"lv":"State","st":"MN","n":"Minnesota Trucking Association","t":"President","a1":"6160 Summit Dr. N, Ste. 330","a2":"Brooklyn Center, MN 55430","ph":"(651) 646-7351","em":[["mta@mntruck.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"mntrucking.org","note":""},{"lv":"State","st":"MS","n":"Mississippi Trucking Association","t":"President","a1":"825 North President Street","a2":"Jackson, MS 39202","ph":"(601) 354-0616","em":[["mstruck@mstrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"mstrucking.org","note":""},{"lv":"State","st":"MO","n":"Missouri Trucking Association","t":"President & CEO","a1":"102 East High Street","a2":"Jefferson City, MO 65101","ph":"(573) 634-3388","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"motrucking.org","note":""},{"lv":"State","st":"MT","n":"Montana Trucking Association","t":"CEO","a1":"501 N Sanders Street, Suite 200","a2":"Helena, MT 59601","ph":"(406) 442-6600","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"mttrucking.org","note":""},{"lv":"State","st":"NE","n":"Nebraska Trucking Association","t":"President & CEO","a1":"2601 Whitehead Drive","a2":"Lincoln, NE 68521","ph":"(402) 476-8504","em":[["NTANews@nebtrucking.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nebtrucking.com","note":""},{"lv":"State","st":"NV","n":"Nevada Trucking Association","t":"CEO","a1":"8745 Technology Way, Suite E","a2":"Reno, NV 89521","ph":"(775) 673-6111","em":[["admin@nevadatrucking.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nevadatrucking.com","note":""},{"lv":"State","st":"NH","n":"New Hampshire Motor Transport Association","t":"President","a1":"19 Henniker Street","a2":"Concord, NH 03301","ph":"(603) 224-7337","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"nhmta.org","note":""},{"lv":"State","st":"NJ","n":"New Jersey Motor Truck Association","t":"Executive Director","a1":"160 Tices Lane","a2":"East Brunswick, NJ 08816","ph":"(732) 254-5000","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"njmta.org","note":""},{"lv":"State","st":"NM","n":"New Mexico Trucking Association","t":"Managing Director","a1":"4700 Lincoln NE","a2":"Albuquerque, NM 87109","ph":"(505) 884-5575","em":[["admin@nmtrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nmtrucking.org","note":""},{"lv":"State","st":"NY","n":"Trucking Association of New York","t":"President","a1":"3 Corporate Drive, Suite 101","a2":"Clifton Park, NY 12065","ph":"(518) 458-9696","em":[["info@nytrucks.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nytrucks.org","note":""},{"lv":"State","st":"NC","n":"North Carolina Trucking Association","t":"President & CEO","a1":"P.O. Box 28720","a2":"Raleigh, NC 27611","ph":"(919) 834-0387","em":[["bgreenberg@nctrucking.com","N"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nctrucking.com","note":""},{"lv":"State","st":"ND","n":"North Dakota Motor Carriers Association","t":"Administrator","a1":"1937 E Capitol Ave","a2":"Bismarck, ND 58501","ph":"(701) 223-2700","em":[["info@ndmca.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"ndmca.org","note":""},{"lv":"State","st":"OH","n":"Ohio Trucking Association","t":"President & CEO","a1":"655 Cooper Road","a2":"Westerville, OH 43081","ph":"(614) 221-5375","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"ohiotrucking.org","note":""},{"lv":"State","st":"OK","n":"Oklahoma Trucking Association","t":"President & CEO","a1":"3909 N. Lindsay Ave.","a2":"Oklahoma City, OK 73105","ph":"(405) 843-9488","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"oktrucking.org","note":""},{"lv":"State","st":"OR","n":"Oregon Trucking Associations","t":"President & CEO","a1":"4005 SE Naef Rd.","a2":"Portland, OR 97267","ph":"(503) 666-1591","em":[["info@ortrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"ortrucking.org","note":""},{"lv":"State","st":"PA","n":"Pennsylvania Motor Truck Association","t":"President & CEO","a1":"910 Linda Lane","a2":"Camp Hill, PA 17011","ph":"(717) 761-7122","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"pmta.org","note":""},{"lv":"State","st":"RI","n":"Rhode Island Trucking Association","t":"President & CEO","a1":"831 Bald Hill Road","a2":"Warwick, RI 02886","ph":"(401) 729-3600","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"ritrucking.org","note":""},{"lv":"State","st":"SC","n":"South Carolina Trucking Association","t":"President & CEO","a1":"2425 Devine Street","a2":"Columbia, SC 29205","ph":"(803) 799-4306","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"sctrucking.org","note":""},{"lv":"State","st":"SD","n":"South Dakota Trucking Association","t":"President","a1":"3801 S Kiwanis Ave","a2":"Sioux Falls, SD 57105","ph":"(605) 334-8871","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"southdakotatrucking.com","note":""},{"lv":"State","st":"TN","n":"Tennessee Trucking Association","t":"President","a1":"4531 Trousdale Drive","a2":"Nashville, TN 37204","ph":"(615) 777-2882","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"tntrucking.org","note":""},{"lv":"State","st":"TX","n":"Texas Trucking Association","t":"President & CEO","a1":"1103 Sabine Street","a2":"Austin, TX 78701","ph":"(512) 478-2541","em":[["info@texastrucking.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"texastrucking.com","note":""},{"lv":"State","st":"UT","n":"Utah Trucking Association","t":"Executive Director","a1":"4181 West 2100 South","a2":"West Valley City, UT 84120","ph":"(801) 262-7555","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"utahtrucking.com","note":""},{"lv":"State","st":"VT","n":"Vermont Truck & Bus Association","t":"Executive Director","a1":"P.O. Box 3898","a2":"Concord, NH 03302-3898","ph":"(603) 224-0051","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"vtba.org","note":""},{"lv":"State","st":"VA","n":"Virginia Trucking Association","t":"President & CEO","a1":"4821 Bethlehem Road, Suite 101","a2":"Richmond, VA 23230","ph":"(804) 355-5371","em":[["info@vatrucking.org","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"vatrucking.org","note":""},{"lv":"State","st":"WA","n":"Washington Trucking Associations","t":"President & CEO","a1":"2323 W Valley Hwy N, Suite 101","a2":"Auburn, WA 98001","ph":"(253) 838-1650","em":[],"ok":false,"chk":"Phone checked Dec 12, 2026; address not shown on site","src":"watrucking.org","note":""},{"lv":"State","st":"WV","n":"West Virginia Trucking Association","t":"President","a1":"2006 Kanawha Blvd. E.","a2":"Charleston, WV 25311","ph":"(304) 345-2800","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"wvtrucking.com","note":""},{"lv":"State","st":"WI","n":"Wisconsin Motor Carriers Association","t":"President","a1":"P.O. Box 44849","a2":"Madison, WI 53744-4849","ph":"(608) 833-8200","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"witruck.org","note":""},{"lv":"State","st":"WY","n":"Wyoming Trucking Association","t":"President","a1":"P.O. Box 1175","a2":"Casper, WY 82602","ph":"(307) 234-1579","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"wytruck.org","note":""},{"lv":"National","st":"USA","n":"Owner-Operator Independent Drivers Association (OOIDA)","t":"President & CEO","a1":"1 NW OOIDA Drive","a2":"Grain Valley, MO 64029","ph":"(816) 229-5791","em":[],"ok":true,"chk":"Checked Dec 12, 2026","src":"ooida.com","note":""},{"lv":"National","st":"USA","n":"National Association of Small Trucking Companies (NASTC)","t":"Leadership","a1":"2054 Nashville Pike","a2":"Gallatin, TN 37066","ph":"(800) 264-8580","em":[["more.info@nastc.com","O"]],"ok":true,"chk":"Checked Dec 12, 2026","src":"nastc.com","note":""},{"lv":"National","st":"USA","n":"NAIT","t":"Leadership","a1":"PO Box 901606","a2":"Kansas City, MO 64190","ph":"(800) 624-8104","em":[],"ok":false,"chk":"Not rechecked","src":"app data","note":""},{"lv":"National","st":"USA","n":"AITA","t":"Leadership","a1":"PO Box 1250","a2":"Clinton, MS 39060-1250","ph":"","em":[],"ok":false,"chk":"Not rechecked","src":"app data","note":""},{"lv":"National","st":"USA","n":"Truckers Service Association","t":"Executive Director","a1":"PO Box 92777","a2":"Southlake, TX 76092-0777","ph":"(214) 205-7495","em":[["bwebb@legacyfem.com","N"]],"ok":false,"chk":"Not rechecked","src":"app data","note":""},{"lv":"National","st":"USA","n":"Western States Trucking Association (WSTA)","t":"Leadership","a1":"334 N Euclid Ave","a2":"Upland, CA 91786-6031","ph":"(909) 982-9898","em":[],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"wstaweb.org","note":""},{"lv":"National","st":"USA","n":"Mid-West Truckers Association","t":"Leadership","a1":"2727 N Dirksen Pkwy","a2":"Springfield, IL 62702-1407","ph":"(217) 525-0310","em":[],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"midwesttruckers.com","note":""},{"lv":"National","st":"USA","n":"National Owner Operators Association (TNOOA)","t":"President & CEO","a1":"6143 186th St","a2":"Fresh Meadows, NY 11365-2710","ph":"(646) 271-8288","em":[["michael.boston@tnooa.com","N"]],"ok":false,"chk":"Not rechecked: site blocks automated access","src":"tnooa.com","note":""},{"lv":"National","st":"USA","n":"American Association of Owner Operators","t":"CEO","a1":"1230 S Hurstbourne Pkwy Ste 220","a2":"Louisville, KY 40222-5757","ph":"(888) 652-0590","em":[],"ok":false,"chk":"Not rechecked: aaoo.org is a domain for sale","src":"app data","note":""},{"lv":"National","st":"USA","n":"NorthAmerican Transportation Association","t":"President & CEO","a1":"680 W Nye Ln Ste 201","a2":"Carson City, NV 89703-1500","ph":"(800) 805-0040","em":[["wayne@ntassoc.com","N"]],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"ntassoc.com","note":""},{"lv":"National","st":"USA","n":"Small Business in Transportation Coalition","t":"Executive Director","a1":"1775 I St NW Ste 1150","a2":"Washington, DC 20006","ph":"(202) 587-2751","em":[["james@truckers.com","N"]],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"truckers.com","note":""},{"lv":"National","st":"USA","n":"United Truckers Association","t":"Leadership","a1":"1575 Heritage Dr Ste 103","a2":"McKinney, TX 75069-3386","ph":"(704) 234-6005","em":[],"ok":false,"chk":"Not rechecked: site unreachable Dec 12, 2026","src":"unitedtruckersassociation.org","note":""}];
+var cur=null;
+function $(id){return document.getElementById(id)}
 window.onload=function(){
-  var n=localStorage.getItem('dpf_s1N');if(n)document.getElementById('s1N').value=n;
-  var e=localStorage.getItem('dpf_s1E');if(e)document.getElementById('s1E').value=e;
-  var a=localStorage.getItem('dpf_s1A');if(a)document.getElementById('s1A').value=a;
-  var p=localStorage.getItem('dpf_s1P');if(p)document.getElementById('s1P').value=p;
-  populateDropdown();
-  document.querySelectorAll('input[name=orgLevel]').forEach(function(r){
-    r.addEventListener('change',function(){
-      orgLevel=this.value;
-      populateDropdown();
-      document.getElementById('orgPanel').style.display='none';
-      document.getElementById('s2m').innerHTML='';
-    });
-  });
+  try{var s=localStorage.getItem('tlw6');var d=s?JSON.parse(s):{n:localStorage.getItem('dpf_s1N'),e:localStorage.getItem('dpf_s1E'),a:localStorage.getItem('dpf_s1A'),p:localStorage.getItem('dpf_s1P')};
+    if(d.n)$('s1N').value=d.n;if(d.e)$('s1E').value=d.e;if(d.a)$('s1A').value=d.a;if(d.p)$('s1P').value=d.p}catch(e){}
+  onLevel();
 };
-
-function populateDropdown(){
-  var sel=document.getElementById('s2O');
-  sel.innerHTML='<option value="">\u2014 Select Association \u2014</option>';
-  var orgs=getActiveOrgs();
-  for(var i=0;i<orgs.length;i++){
-    var o=document.createElement('option');o.value=i;
-    var label=orgLevel==='state'?orgs[i].st+' \u2014 '+orgs[i].name:orgs[i].name;
-    if(orgs[i].leader)label+=' \u2014 '+orgs[i].leader;
-    if(!orgs[i].green)label+=' \u26A0';
-    o.textContent=label;sel.appendChild(o);
-  }
+function toggleGuide(){var g=$('guidePanel');g.style.display=g.style.display==='block'?'none':'block'}
+function saveInfo(){var d=getMyInfo();try{localStorage.setItem('tlw6',JSON.stringify(d));$('s1m').innerHTML='<p class="ok">&#10003; Saved to this browser.</p>'}catch(e){$('s1m').innerHTML='<p class="err">Could not save.</p>'}}
+function getMyInfo(){return{n:$('s1N').value.trim(),e:$('s1E').value.trim(),a:$('s1A').value.trim(),p:$('s1P').value.trim()}}
+function goStep1(){$('step2').style.display='none';$('preview').style.display='none';$('step1').style.display='block';scrollTo(0,0)}
+function goStep2(){var m=getMyInfo();if(!m.n||!m.e||!m.a||!m.p){$('s1e').innerHTML='<p class="err">Please fill in all four fields.</p>';return}$('s1e').innerHTML='';$('step1').style.display='none';$('step2').style.display='block';scrollTo(0,0)}
+function backToS2(){$('preview').style.display='none';$('step2').style.display='block';scrollTo(0,0)}
+function getMode(){var r=document.querySelector('input[name="outMode"]:checked');return r?r.value:'letter'}
+function onMode(){var em=getMode()==='email';$('emailFld').style.display=em?'block':'none';$('genBtn').innerHTML=em?'Preview (email + 3 pages to attach)':'Preview &amp; Print (4 pages)'}
+function onLevel(){
+  var lv=document.querySelector('input[name="orgLevel"]:checked').value,sel=$('s2O');
+  sel.innerHTML='<option value="">— Select Association —</option>';
+  ASSOC.forEach(function(o,i){if(o.lv!==lv)return;var op=document.createElement('option');op.value=i;op.textContent=(lv==='State'?o.st+' — ':'')+o.n+(o.ok?'':' ⚠');sel.appendChild(op)});
+  $('orgPanel').style.display='none';cur=null;
 }
-
-function toggleGuide(){
-  var g=document.getElementById('guidePanel');
-  g.style.display=g.style.display==='none'||g.style.display===''?'block':'none';
-}
-
-// ==================== STEP NAVIGATION ====================
-
-function saveInfo(){
-  var n=document.getElementById('s1N').value.trim(),e=document.getElementById('s1E').value.trim(),
-      a=document.getElementById('s1A').value.trim(),p=document.getElementById('s1P').value.trim();
-  localStorage.setItem('dpf_s1N',n);localStorage.setItem('dpf_s1E',e);
-  localStorage.setItem('dpf_s1A',a);localStorage.setItem('dpf_s1P',p);
-  document.getElementById('s1m').innerHTML='<div class="ok">&#10003; Saved!</div>';
-}
-
-function getMyInfo(){
-  return{
-    n:document.getElementById('s1N').value.trim(),
-    e:document.getElementById('s1E').value.trim(),
-    a:document.getElementById('s1A').value.trim(),
-    p:document.getElementById('s1P').value.trim()
-  };
-}
-
-function goStep2(){
-  var my=getMyInfo();
-  if(!my.n||!my.e||!my.a||!my.p){
-    document.getElementById('s1e').innerHTML='<div class="err">Please fill in all fields.</div>';return;
-  }
-  document.getElementById('s1e').innerHTML='';
-  document.getElementById('step1').style.display='none';
-  document.getElementById('step2').style.display='block';
-  window.scrollTo(0,0);
-}
-
-function goStep1(){
-  document.getElementById('step2').style.display='none';
-  document.getElementById('step1').style.display='block';
-  window.scrollTo(0,0);
-}
-
-function backToS2(){
-  document.getElementById('printArea').classList.remove('show');
-  document.getElementById('printControls').classList.remove('show');
-  document.getElementById('step2').style.display='block';
-  window.scrollTo(0,0);
-}
-
-// ==================== ORG SELECTION ====================
-
+function gq(s){return 'https://www.google.com/search?q='+encodeURIComponent(s)}
 function onOrg(){
-  var idx=document.getElementById('s2O').value;
-  if(idx===''){document.getElementById('orgPanel').style.display='none';return;}
-  var orgs=getActiveOrgs();
-  var o=orgs[parseInt(idx)];
-  document.getElementById('s2LT').value=o.title;
-  document.getElementById('s2LN').value=o.leader;
-  document.getElementById('s2A1').value=o.addr1;
-  document.getElementById('s2A2').value=o.addr2;
-  document.getElementById('orgPanel').style.display='block';
-  document.getElementById('s2m').innerHTML='';
-
-  var hasLeader=o.leader&&o.leader!=='';
-  document.getElementById('autoFillMsg').innerHTML=hasLeader
-    ?'<div class="ok">&#10003; Auto-filled: '+o.leader+', '+o.title+'</div>'
-    :'<div style="color:#e67e22;font-size:13px;margin-bottom:6px">\u26A0 No specific leader on file. Enter the current leader\u2019s name, or leave as \u201cLeadership.\u201d</div>';
-
-  // Name verify link
-  var nameSearchURL='https://www.google.com/search?q='+encodeURIComponent((o.leader||o.title)+' '+o.name);
-  document.getElementById('vfyNameBox').innerHTML=
-    '<a class="vfylink" href="'+nameSearchURL+'" target="_blank" rel="noopener">\uD83D\uDD0D Verify this name on Google</a>';
-
-  // Verify / address warning box
-  var vfy=document.getElementById('vfyBox');
-  var gSearchURL='https://www.google.com/search?q='+encodeURIComponent(o.name+' address leadership');
-  var vhtml='';
-  if(!o.green){
-    vhtml='<div class="addrwarn">\u26A0 <strong>Address not fully verified.</strong> '+o.verified+'.';
-    if(o.phone)vhtml+='<br>Phone: <strong>'+o.phone+'</strong> \u2014 call to confirm the mailing address before sending.';
-    vhtml+='<br><a class="vfylink" href="'+gSearchURL+'" target="_blank" rel="noopener">\uD83D\uDD0D Verify with Google Search</a></div>';
-  }else{
-    vhtml='<a class="vfylink" href="'+gSearchURL+'" target="_blank" rel="noopener">\uD83D\uDD0D Verify this address on Google</a>';
-  }
-  vfy.innerHTML=vhtml;
-
-  // Show error trigger link
-  document.getElementById('errTrigger').style.display='block';
+  var i=$('s2O').value;if(i===''){$('orgPanel').style.display='none';cur=null;return}
+  var o=ASSOC[+i];cur=o;
+  $('s2LT').value=o.t;$('s2LN').value='';$('s2A1').value=o.a1;$('s2A2').value=o.a2;
+  $('autoFillMsg').innerHTML='<div class="datacur">Office and address '+(o.ok?'checked December 12, 2026 ('+o.src+').':'could not be confirmed on December 12, 2026.')+' The letter goes to the office; a leader&rsquo;s name is optional.</div>';
+  $('nameLookupLink').href=gq(o.n+' '+(o.t==='Leadership'?'president executive director':o.t));
+  $('emailLookupLink').href=gq(o.n+' contact email');
+  var em=o.em||[];
+  if(em.length>1){var h='';em.forEach(function(x,k){h+='<option value="'+k+'">'+x[0]+(x[1]==='O'?'  (office)':'  (named person)')+'</option>'});h+='<option value="all">Both (one email to both addresses)</option>';
+    $('s2EMsel').innerHTML=h;$('emailPick').style.display='block';$('s2EMsel').value='0';onEmailPick();}
+  else{$('emailPick').style.display='none';$('s2EM').value=em.length?em[0][0]:'';
+    $('emailNote').textContent=!em.length?'No email on file. Use the lookup below, or send a letter.':(em[0][1]==='N'?'This address belongs to a named person; if that person has left, find the office address.':'The association’s office address.');}
+  var w='<a class="vfylink" href="'+gq(o.n+' '+o.a2+' address')+'" target="_blank" rel="noopener">&#128269; Verify this address on Google</a>';
+  if(!o.ok)w='<div class="addrwarn">&#9888; <strong>Not confirmed.</strong> '+o.chk+'.'+(o.ph?'<br>Phone: <strong>'+o.ph+'</strong>. Call to confirm the mailing address before sending.':'')+'<br>'+w+'</div>';
+  else if(o.note)w+='<div style="font-size:12px;color:#6b7280;margin-top:4px">'+o.note+'</div>';
+  $('vfyBox').innerHTML=w;$('orgPanel').style.display='block';$('s2m').innerHTML='';
 }
-
-var _currentReportOrg=null;
-
-function openReportModal(){
-  var idx=document.getElementById('s2O').value;
-  if(idx==='')return;
-  var o=getActiveOrgs()[parseInt(idx)];
-  _currentReportOrg=o;
-  var lt=document.getElementById('s2LT').value.trim();
-  var ln=document.getElementById('s2LN').value.trim();
-  var a1=document.getElementById('s2A1').value.trim();
-  var a2=document.getElementById('s2A2').value.trim();
-  var text=
-    'TRUCKING ASSOCIATION DATA ERROR REPORT\n'+
-    '=======================================\n'+
-    'Association: '+o.name+'\n'+
-    'State: '+o.st+'\n'+
-    'Leader: '+lt+(ln?' '+ln:'')+'\n\n'+
-    'Currently shown in generator:\n'+
-    '  '+(lt||'(none)')+(ln?' '+ln:'')+'\n'+
-    '  '+(a1||'(none)')+'\n'+
-    '  '+(a2||'')+'\n'+
-    '  Phone: '+(o.phone||'(none)')+'\n'+
-    '  Verified status: '+o.verified+'\n\n'+
-    'Correct name/title (if changed):\n'+
-    '  (paste here, or write "same")\n\n'+
-    'Correct address (if changed):\n'+
-    '  (paste correct info here)\n\n'+
-    'Source / proof (URL or notes):\n'+
-    '  (paste here)\n\n'+
-    'Email this to: roleigh@pobox.com';
-  document.getElementById('reportText').value=text;
-  document.getElementById('copyStatus').textContent='';
-  document.getElementById('reportModal').style.display='block';
-  document.getElementById('reportText').focus();
-  document.getElementById('reportText').select();
-}
-
-function doCopyReport(){
-  var ta=document.getElementById('reportText');
-  ta.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(ta.value).then(function(){
-      document.getElementById('copyStatus').textContent='\u2713 Copied!';
-    },function(){
-      try{document.execCommand('copy');document.getElementById('copyStatus').textContent='\u2713 Copied!';}
-      catch(e){document.getElementById('copyStatus').textContent='Select the text and press Ctrl+C';}
-    });
-  }else{
-    try{document.execCommand('copy');document.getElementById('copyStatus').textContent='\u2713 Copied!';}
-    catch(e){document.getElementById('copyStatus').textContent='Select the text and press Ctrl+C';}
-  }
-}
-
-function closeReportModal(){document.getElementById('reportModal').style.display='none';}
-
-// ==================== GENERATE PREVIEW ====================
-
+function onEmailPick(){var v=$('s2EMsel').value,em=cur.em;if(v==='all'){$('s2EM').value=em.map(function(x){return x[0]}).join('; ');$('emailNote').textContent='One email to both addresses.';return}
+  var x=em[+v];$('s2EM').value=x[0];$('emailNote').textContent=x[1]==='O'?'The association’s office address.':'This address belongs to a named person; if that person has left, use the office address.'}
+function extractLastName(n){var p=n.trim().split(/\s+/);return p[p.length-1]}
+function salute(t,ln,org){if(ln)return ln;if(t==='Leadership')return org+' Leadership';return t.split(/\s*&\s*|\s+and\s+/)[0]}
+function addrLine(t,ln){if(ln)return (t==='Leadership'?'':t+' ')+ln;return t==='Leadership'?'Leadership':'Office of the '+t}
 function printOne(){
-  var idx=document.getElementById('s2O').value;
-  if(idx===''){document.getElementById('s2m').innerHTML='<div class="err">Select an association first.</div>';return;}
-  var orgs=getActiveOrgs();
-  var o=orgs[parseInt(idx)];
-  var lt=document.getElementById('s2LT').value.trim();
-  var ln=document.getElementById('s2LN').value.trim();
-  var a1=document.getElementById('s2A1').value.trim();
-  var a2=document.getElementById('s2A2').value.trim();
-  if(!a1||!a2){document.getElementById('s2m').innerHTML='<div class="err">Please fill in address fields.</div>';return;}
-  var my=getMyInfo();
-  var sal=o.salute;if(ln&&ln!==o.leader)sal=guessSalute(ln,o.name);
-  var incBr=document.getElementById('inclBroch').checked;
-  var html=makeCL(my,o.name,o.name,lt,ln,a1,a2,sal);
-  if(incBr)html+=brochureHTML();
-  var pp=incBr?4:1;
-  document.getElementById('previewBanner').innerHTML=
-    '\uD83D\uDCC4 Preview \u2014 '+pp+' page'+(pp>1?'s':'')+' for '+o.name
-    +'. Scroll to review. Click cover letter text to edit. Use \u201cPrint / Save as PDF\u201d when ready.';
-  document.getElementById('printPages').innerHTML=html;
-  document.getElementById('step2').style.display='none';
-  document.getElementById('printArea').classList.add('show');
-  document.getElementById('printControls').classList.add('show');
-  window.scrollTo(0,0);
+  if(!cur){$('s2m').innerHTML='<p class="err">Select an association first.</p>';return}
+  var t=$('s2LT').value.trim(),ln=$('s2LN').value.trim(),a1=$('s2A1').value.trim(),a2=$('s2A2').value.trim();
+  if(!t||!a1||!a2){$('s2m').innerHTML='<p class="err">Please fill in the office title and both address lines.</p>';return}
+  $('s2m').innerHTML='';var em=getMode()==='email';
+  $('printArea').innerHTML=makeCL(getMyInfo(),cur.n,t,ln,a1,a2)+brochureHTML();
+  $('pgInfo').textContent=em?'Email, plus 3 pages to attach':'4 pages: letter and brochure';
+  $('copyEmailBtn').style.display=em?'inline-block':'none';$('copySubjBtn').style.display=em?'inline-block':'none';$('copyStatusE').textContent='';
+  $('printBtn').innerHTML=em?'&#128424; Save brochure as PDF':'&#128424; Print / Save as PDF';
+  $('step2').style.display='none';$('preview').style.display='block';scrollTo(0,0);
 }
-
-// ==================== UTILITIES ====================
-
-function extractLastName(fullName){
-  var suffixes=['jr','jr.','sr','sr.','ii','iii','iv','v'];
-  var parts=fullName.trim().split(/\s+/);
-  if(parts.length<=1)return fullName;
-  var last=parts[parts.length-1];
-  if(suffixes.indexOf(last.toLowerCase())!==-1&&parts.length>2)return parts[parts.length-2];
-  return last;
-}
-
-function guessSalute(ln,orgName){
-  if(!ln||ln.trim()==='')return orgName+' Leadership';
-  return 'Mr. '+extractLastName(ln);
-}
-
-function fD(){
-  var now=new Date();
-  var est=new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'}));
-  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  return months[est.getMonth()]+' '+est.getDate()+', '+est.getFullYear();
-}
+function doPrint(){var o=document.title;var nm=(cur?cur.n:'Association').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');document.title=(cur?cur.st:'XX')+'-'+nm+(getMode()==='email'?'_brochure':'')+'_v12';window.print();setTimeout(function(){document.title=o},1500)}
+function fD(){return new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'})}
 
 // ==================== COVER LETTER ====================
-
-function makeCL(my,orgName,orgAbbrev,lt,ln,a1,a2,salute){
+function makeCL(my,org,t,ln,a1,a2){
+  var em=getMode()==='email';
+  var isAuthor=/^roleigh\s*(h\.?\s+)?martin$/i.test(my.n)||/^roleighmartin@proton\.me$/i.test(my.e);
+  var star=false;
+  function L(x,u){if(em)return '<a href="'+u+'" style="color:#1a3a5c">'+x+'</a>';star=true;return x+'*';}
+  var TITLE='<em>The Second Monopoly: The Patent Expired. The Exclusion Didn’t and It Doubled the Cost of American Living</em>';
+  var artL=L('“Semi-Truck Owner-Operators Pay $5,000 for a Filter the Constitution Says Should Not Be Required”','https://x.com/RoleighMartin/status/2039522355702100013');
+  var P='<p style="margin:0 0 5pt">';
+  var AI1='In 2026, AI models found flaws in code that experts had audited for 27 years, by holding every rule of a system in view at once. ';
+  var READ='two years directing a team of legal AI models to read the federal rules your members’ trucks must meet against the Constitution’s Patent Clause, its Takings Clause and their Supreme Court history. A 1999 Peterbilt 379 with a Caterpillar 3406E is legal to drive on every highway today, yet the rules keep anyone from building a new one as it was designed. The team found 20 holdings, points of law the Court has decided, that a ruling could stand on.';
+  var LAWYERS='Your association’s lawyers may never have studied many of them. The 41 rulings behind those holdings come from 15 fields of law, and surveys of current law-school casebooks found that 16 of them are never taught as a main case. Have your lawyers put four of those holdings together, as the book does, to show that after a patent expires the federal government still secures the exclusion, now through its rulebook and with no term? Do they know that a monopoly needs no manufacturing, only the power to exclude, as the Supreme Court said of a patent in 1908? A legal AI model can be handed all 15 fields at once, and any association can now put a team of them to work on the rules its members face.';
+  var GORD='Gord Magill, a third-generation trucker and author of <em>End of the Road: Inside the War on Truckers</em>, took up the project after reading ';
+  var AUD='<em>The Second Monopoly for only the '+org+' Leadership and Staff</em>';
+  var b='';
+  b+=P+'Dear '+salute(t,ln,org)+',</p>';
+  if(isAuthor){
+    b+=P+AI1+'As co-inventor of a patented AI system, I spent '+READ+'</p>';
+    b+=P+LAWYERS+'</p>';
+    b+=P+'I describe what the models found, and how the work was checked, in a book, '+TITLE+'. '+GORD+'my article '+artL+', now Chapter 15 of the book, and he wrote its foreword. Two trucker podcasts have featured the book. I am writing to ask your association’s help in getting it published. The publisher wants to see trade group interest first. Of the 19 plaintiff groups the book identifies, truckers are hurt the most, because their jobs are on the line.</p>';
+    b+=P+'Testimonials from associations that have read a review copy help a publisher decide. I will send your association a free review copy as a PDF, a printed book, an audiobook or an e-book (EPUB file). The audiobook is made for your leadership and staff by name, and everyone in that group and their immediate families are welcome to listen. If you know a member who would love the book, have them contact me. Email me at <strong>RoleighMartin@proton.me</strong> and say which you want; for the audiobook, tell me how it should name your group, for example '+AUD+'.</p>';
+  }else{
+    b+=P+'I am a volunteer supporter of a new book, and I am writing because its findings bear directly on your members. '+AI1+'Its author, Roleigh Martin, co-inventor of a patented AI system, spent '+READ+'</p>';
+    b+=P+LAWYERS+'</p>';
+    b+=P+'He describes what the models found, and how the work was checked, in a book, '+TITLE+'. '+GORD+'Martin’s article '+artL+', now Chapter 15 of the book, and he wrote its foreword. Two trucker podcasts have featured the book. I am writing to ask your association’s help in getting it published. The publisher wants to see trade group interest first. Of the 19 plaintiff groups the book identifies, truckers are hurt the most, because their jobs are on the line.</p>';
+    b+=P+'Testimonials from associations that have read a review copy help a publisher decide. Martin will send your association a free review copy as a PDF, a printed book, an audiobook or an e-book (EPUB file). The audiobook is made for your leadership and staff by name, and everyone in that group and their immediate families are welcome to listen. If you know a member who would love the book, have them contact Martin. Email him at <strong>RoleighMartin@proton.me</strong> and say which you want; for the audiobook, tell him how it should name your group, for example '+AUD+'.</p>';
+  }
+  b+=P+'The Patent Clause was written two and a half years before Congress passed the first patent law. It is a grant and a limit: Congress may promote progress “by securing for limited Times to Authors and Inventors the exclusive Right” to their work, and when the term ends the design enters the public domain. Federal rules written after 1970 hold every newly built vehicle or machine to current-year standards, so a design whose patents expired 20 or more years ago cannot be built again as designed. The remedy has a precedent in aviation history; see “What the Book Argues” in the '+(em?'attached':'enclosed')+' brochure.</p>';
+  b+='<div style="background:#E8E8E8;border:1px solid #999;padding:6pt 11pt;margin:0 0 5pt"><div style="font-weight:bold;font-size:11pt;margin-bottom:2pt">After a Supreme Court Ruling, Your Members Would Gain on Three Counts:</div><div style="font-size:10pt">(1) <strong>The driver stays in the cab</strong>: the book’s arithmetic shows that a ruling by 2030 would keep a newly remade truck, its driver’s wage included, well under a driverless truck’s cost per mile. (2) <strong>A choice</strong>: a brand-new truck built to a pre-2000 design using only patent-expired components, for about $80,000, against about $162,000 for a new Kenworth T680 day cab. (3) <strong>Lower prices on every new truck</strong>, because makers must price against the remade one.</div></div>';
+  b+=P+'A publisher wants to see readers waiting before it commits; see “How You Can Help” in the '+(em?'attached':'enclosed')+' brochure.</p>';
+  b+=P+'The book comes first. In print, it puts these legal tools before the lawyers who can use them and gives the argument the public hearing a test case will need. When that case is brought, a trucking association is among the parties best placed to bring it; the '+(em?'attached':'enclosed')+' brochure explains why.</p>';
+  var subj='Legal AI Found 20 Supreme Court Holdings That Could Let Brand-New Trucks Be Built to Designs 20 or More Years Old, Under the Rules Their Originals Met: About Half the Price, and Drivers Kept in the Cab, Since It\u2019s Patent-Expired and Entitled to Meet Only the Same Rules';
+  if(em){
+    var sig='<p style="margin:10pt 0 0">Respectfully,</p><p style="margin:8pt 0 0">'+my.n+'<br>'+my.p+' | '+my.e+'<br>'+my.a+'</p><p style="margin:6pt 0 0;font-size:10pt">Attached: Brochure – <em>The Second Monopoly</em>: A Briefing for Trucking Associations</p>';
+    var to=$('s2EM').value.trim();
+    var h='<div class="page cl emailpage">';
+    h+='<div style="background:#eef3f8;border:1px solid #c5d4e6;padding:8pt 10pt;margin-bottom:10pt;font-family:Arial,sans-serif;font-size:10pt">';
+    h+='<div><strong>To:</strong> '+(to||'<span style="color:#c0392b">(paste the association’s email address)</span>')+'</div>';
+    h+='<div style="margin-top:3pt"><strong>Subject:</strong> <span id="emailSubj">'+subj+'</span></div>';
+    h+='<div style="margin-top:6pt;color:#555">Click <strong>Copy email</strong>, paste into your email, then attach the PDF from <strong>Save brochure as PDF</strong>. This page does not print.</div></div>';
+    h+='<div id="emailBody" contenteditable="true" style="font-family:Calibri,Carlito,Arial,sans-serif;font-size:11pt;line-height:1.3">'+b+sig+'</div></div>';
+    return h;
+  }
   var h='<div class="page cl" contenteditable="true">';
-  // Sender block
   h+='<div style="margin-bottom:4pt;text-align:right"><div>'+my.n+'</div><div>'+my.a+'</div><div>'+my.p+' | '+my.e+'</div></div>';
   h+='<div style="margin-bottom:6pt;text-align:center">'+fD()+'</div>';
-  h+='<div style="height:1em">&nbsp;</div>';
-  // Addressee
-  var addrName=ln?lt+' '+ln:orgAbbrev+' Leadership';
-  h+='<div>'+addrName+'</div>';
-  h+='<div>'+orgName+'</div>';
-  h+='<div>'+a1+'</div>';
-  h+='<div>'+a2+'</div>';
-  h+='<div style="height:1em">&nbsp;</div>';
-  // Salutation
-  h+='<div style="margin-bottom:8pt">Dear '+salute+',</div>';
-  // P1 — Credit + gap + brochure handoff
-  h+='<div style="margin-bottom:8pt">'+orgName+' advocates for owner-operators and independent truckers who bear the daily burden of diesel aftertreatment compliance. The administration\u2019s 2025\u20132026 regulatory actions \u2014 the DEF sensor removal, the Right to Repair guidance, the GHG Endangerment Finding rescission \u2014 addressed part of that burden. But every one of those actions is guidance that a future EPA administrator can reverse with a stroke of a pen. Everything gained can be lost in 2029. The enclosed three-page brochure presents a constitutional argument that provides a permanent remedy \u2014 one no future administration can undo.</div>';
-  // P2 — CARB + constitutional permanence
-  h+='<div style="margin-bottom:8pt">Right now, no one can manufacture a truck using a patent-expired pre-2000 engine design \u2014 the Caterpillar 3406E or first-year C-15, the Cummins N14, the Detroit Series 60 \u2014 without adding a diesel particulate filter and the full aftertreatment stack those engines were never designed to carry. Tampering to escape the stack is itself illegal: the Clean Air Act assesses $5,911 per violation for an individual ($59,114 for a manufacturer or dealer). In the 18 states that adopted CARB standards, CARB-certified parts cost 15\u201325% more than federal equivalents. The Patent Clause challenge addresses the entire aftertreatment stack \u2014 DPF, SCR, DEF, sensors, when the truck involved was designed and sold without one \u2014 at both federal and state level simultaneously. A court ruling under the Supremacy Clause binds CARB and every state that follows it. Unlike guidance or legislation, a constitutional ruling cannot be reversed by the next EPA administrator or repealed by the next Congress.</div>';
-  // P3 — Bold ask
-  h+='<div style="margin-bottom:8pt"><strong>What I am asking:</strong> I am asking '+orgName+' to review the enclosed brochure and evaluate the Patent Clause argument as a potential litigation strategy on behalf of your members. Under <em>Hunt v. Washington State Apple Advertising Commission</em> (1977), your association has standing to bring this challenge when the interests at stake are germane to your organization\u2019s purpose. The aftertreatment burden your members face daily is precisely that. Public interest law firms \u2014 Pacific Legal Foundation, Institute for Justice \u2014 provide free representation. The cost to your association: zero.</div>';
-  // P4 — Close
-  var isAuthor=/^roleigh\s*(h\.?\s+)?martin$/i.test(my.n.trim());
-  if(isAuthor){
-    h+='<div style="margin-bottom:8pt">If this proposal interests you, contact me, the author of the constitutional analysis behind the brochure. The full argument with 38 Supreme Court citations is at <strong><a href="https://x.com/RoleighMartin/articles" target="_blank" style="color:#1a3a5c">x.com/RoleighMartin/articles</a></strong>. Email me for electronic copies to share with your board or legal counsel. If my reply doesn\u2019t arrive within a day, please text me \u2014 email filters sometimes catch new contacts.</div>';
-  }else{
-    h+='<div style="margin-bottom:8pt">The enclosed brochure documents the full constitutional argument, the legal landscape, the international evidence, and the remedy. One association\u2019s decision to act could make American trucking affordable again. Email me for electronic copies to share with your board or legal counsel, or contact the constitutional researcher behind the brochure at the contact information listed in the brochure. If my reply doesn\u2019t arrive within a day, please text me \u2014 email filters sometimes catch new contacts.</div>';
-  }
-  // Signature
-  h+='<div style="margin-top:16pt">Respectfully,</div>';
-  h+='<div style="margin-top:14pt">'+my.n+'</div>';
-  h+='<div style="font-size:10pt;margin-top:10pt">Enclosure: <em>The Forgotten Half of the Patent Clause</em> &mdash; A Trade Association Briefing (3-page brochure)</div>';
+  h+='<table style="width:100%;border-collapse:collapse;margin-bottom:8pt"><tr><td style="vertical-align:top;padding:0;width:55%"><div>'+addrLine(t,ln)+'</div><div>'+org+'</div><div>'+a1+'</div><div>'+a2+'</div></td><td style="vertical-align:top;padding:0 0 0 12pt"><strong>Re: '+subj+'</strong></td></tr></table>';
+  h+='<div>'+b+'</div>';
+  h+='<div style="margin-top:6pt">Respectfully,</div><div style="margin-top:8pt">'+my.n+'</div>';
+  h+='<div style="font-size:10pt">Enclosure: Brochure – <em>The Second Monopoly</em>: A Briefing for Trucking Associations (3 pages)</div>';
+  if(star)h+='<div style="font-size:10pt;margin-top:6pt">* Email '+(isAuthor?'me':'RoleighMartin@proton.me')+' for the link.</div>';
   h+='</div>';
   return h;
 }
+function copyEmail(){var b=$('emailBody');if(!b)return;var html=b.innerHTML,text=b.innerText;
+  function ok(){$('copyStatusE').textContent='✓ Email copied. Paste it into your message.'}
+  function fb(){try{var r=document.createRange();r.selectNodeContents(b);var s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();ok()}catch(e){$('copyStatusE').textContent='Select the email text and press Ctrl+C.'}}
+  if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]).then(ok,fb)}else fb()}
+function copySubject(){var t=$('emailSubj')?$('emailSubj').innerText:'';try{navigator.clipboard.writeText(t).then(function(){$('copyStatusE').textContent='✓ Subject copied.'})}catch(e){}}
 
-// ==================== BROCHURE (3 pages, v3 — canonical palette) ====================
+// ==================== REPORT DATA ERROR ====================
+function openReportModal(){if(!cur)return;var o=cur;
+  var text='TRUCKING ASSOCIATION DATA ERROR REPORT\n======================================\nAssociation: '+o.n+'\nState: '+o.st+'\n\nCurrently shown in generator:\n  Office of the '+$('s2LT').value.trim()+'\n  '+$('s2A1').value.trim()+'\n  '+$('s2A2').value.trim()+'\n  Phone: '+(o.ph||'(none)')+'\n  Email: '+((o.em||[]).map(function(x){return x[0]}).join('; ')||'(none)')+'\n  Checked: '+o.chk+'\n\nCorrect office title (if changed):\n  (paste here, or write "same")\n\nCorrect address or email (if changed):\n  (paste here)\n\nSource / proof (URL or notes):\n  (paste here)\n\nEmail this to: RoleighMartin@proton.me';
+  $('reportText').value=text;$('copyStatus').textContent='';$('reportModal').style.display='block';$('reportText').focus();$('reportText').select()}
+function doCopyReport(){var ta=$('reportText');ta.select();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){$('copyStatus').textContent='✓ Copied!'},function(){try{document.execCommand('copy');$('copyStatus').textContent='✓ Copied!'}catch(e){$('copyStatus').textContent='Select the text and press Ctrl+C'}})}else{try{document.execCommand('copy');$('copyStatus').textContent='✓ Copied!'}catch(e){$('copyStatus').textContent='Select the text and press Ctrl+C'}}}
+function closeReportModal(){$('reportModal').style.display='none'}
 
+// ==================== BROCHURE (3 pages) ====================
 function brochureHTML(){
-  var h='';
-
-  // ===== PAGE 1 =====
-  h+='<div class="page bp b3p">';
-  h+='<div class="b3-hero1">';
-  h+='<div class="b3-h1">$80,000 American Remanufactured Truck</div>';
-  h+='<div class="b3-h2">vs. ~$300,000 for a New Patent-Protected American Truck</div>';
-  h+='<div class="b3-deck">A 1999 Peterbilt 379 with a Caterpillar C-15 is legal to drive on every American highway today. The Constitution says it should also be legal to build new. It is not. This briefing explains why &mdash; and what your association can do.</div>';
-  h+='</div>';
-
-  h+='<div class="b3-sect">WHAT WE ARE ACTUALLY ARGUING</div>';
-  h+='<p>When this argument was first put to a regional trucking association\u2019s counsel, he summarized it back as: <em>\u201cGovernment regulation of a product must stop after twenty years.\u201d</em> <strong>That is not the argument.</strong> Federal law already grandfathers old designs &mdash; a 1968 Ford F-100 was not required to add a catalytic converter when the Clean Air Act passed in 1970; a 1999 Detroit Series 60 drives legally today because the Clean Air Act vests EPA with authority over \u201cnew motor vehicles or new motor vehicle engines,\u201d measured at the time of manufacture. <strong>The constitutional question is what happens when someone wants to build a new copy of an old design</strong> &mdash; one whose patents have expired and which under Article I, \u00a78, Clause 8 now belongs to the public.</p>';
-  h+='<p>Our argument: an authentically remanufactured 1999 Peterbilt 379 with a Caterpillar 3406E or first-year C-15 &mdash; same engine, same chassis, certified by independent engineering authority &mdash; should receive the same grandfathering every existing 1999 Peterbilt on the road already receives: <strong>the 1998 EPA emission standards in force when that platform was first built, not 2026 standards that would transform it into a different engine.</strong> This is a grandfathering argument, not anti-regulation; modern designs continue under modern rules. <strong>What it delivers is equal treatment under the law</strong> &mdash; the original manufacturer was held to the standards in force when his platform was first built; the remanufacturer asks for the same. The forgotten half of the Patent Clause is the promise that the <strong>expired-patent lifetime receives the same legal treatment the active-patent lifetime received</strong>. Restoring that equality is what this case asks the court to do.</p>';
-
-  h+='<div class="b3-sect">WHAT THE AFTERTREATMENT MANDATE COSTS YOUR MEMBERS</div>';
-  h+='<div class="b3-stat">';
-  h+='<div class="b3-stat-cell c1"><div class="b3-statnum">$3K&ndash;$5K</div><div class="b3-statlabel">MECA-member emission-controls components in every new Class 8 truck</div></div>';
-  h+='<div class="b3-stat-cell c2"><div class="b3-statnum">$2K&ndash;$8K</div><div class="b3-statlabel">Per DPF replacement, recurring every 200K&ndash;400K miles</div></div>';
-  h+='<div class="b3-stat-cell c3"><div class="b3-statnum">13%</div><div class="b3-statlabel">Of lifetime operating maintenance costs (ATA)</div></div>';
-  h+='<div class="b3-stat-cell c4"><div class="b3-statnum long">Tens of thousands</div><div class="b3-statlabel">Cumulative aftertreatment burden over the working life of a Class 8</div></div>';
-  h+='</div>';
-  h+='<p class="b3-penalty">Tampering with the aftertreatment system to escape these costs is itself illegal: the Clean Air Act assesses <strong>$5,911 per violation</strong> for an individual ($59,114 for a manufacturer or dealer), with every vehicle and every defeat-device part counted separately. The legal route out of the markup is constitutional, not mechanical.</p>';
-
-  h+='<div class="b3-sect">WHAT YOUR MEMBERS CANNOT BUY AT ANY PRICE</div>';
-  h+='<p>A new 1999 Peterbilt 379 with a Caterpillar 3406E or first-year C-15 &mdash; built on American remanufacturing lines, certified to 1998 emission standards &mdash; at roughly <strong>$80,000</strong>; a new Kenworth W900 with a Cummins N14, in the same range; a new platform with a Detroit Series 60. Today\u2019s new Class 8: roughly $140,000 for the cheapest Cascadia day cab, $161,850 for a Kenworth T680 day cab, $284,900 for a heavy-spec T800 &mdash; the aftertreatment stack baked into every one, on engine technology whose patents have already expired.</p>';
-
-  h+='<div class="b3-sect">TWO INDEPENDENT CONSTITUTIONAL PRONGS</div>';
-  h+='<p>The case rests on two suspenders, either sufficient on its own.</p>';
-  h+='<div class="b3-twocol">';
-  h+='<div class="b3-twocol-cell"><h5>The Patent Clause Prong</h5><p>Article I, \u00a78, Clause 8 authorizes Congress to grant exclusive rights only \u201cfor limited Times.\u201d When those times end, the design enters the public domain. <em>Bonito Boats v. Thunder Craft</em> (1989) and <em>Kimble v. Marvel Entertainment</em> (2015) recognize the public\u2019s resulting right as <em>unrestricted</em>. A regulatory architecture that prevents the public from exercising that right preserves the original manufacturer\u2019s commercial benefit indefinitely past the patent\u2019s expiration &mdash; precisely what \u201climited Times\u201d was written to forbid.</p></div>';
-  h+='<div class="b3-twocol-cell"><h5>The Takings Clause Prong</h5><p>The public\u2019s right to make, copy, improve, and remanufacture an expired patent is a vested right. <em>Ruckelshaus v. Monsanto</em> (1984) held intangible intellectual property is protected property under the Fifth Amendment. <em>Lucas v. South Carolina Coastal Council</em> (1992) held regulations eliminating all economically viable use are <em>per se</em> takings &mdash; no balancing required. Permanent regulatory cancellation of the public\u2019s remanufacturing right destroys every economically viable use of the expired patent.</p></div>';
-  h+='</div>';
-  h+='</div>';
-
-  // ===== PAGE 2 =====
-  h+='<div class="page bp b3p">';
-  h+='<div class="b3-hero2">';
-  h+='<div class="b3-h1">Patent Clause Restoration</div>';
-  h+='<div class="b3-h2">Finishes What Trump\u2019s EPA Has Started</div>';
-  h+='<p>The 2025\u20132026 EPA actions are real and welcome &mdash; but each is statutory discretion, rescindable by the next administrator. <strong>Only the Constitution finishes the work.</strong></p>';
-  h+='</div>';
-
-  h+='<div class="b3-sect">THE ENVIRONMENTAL OBJECTION &mdash; ALREADY ANSWERED</div>';
-  h+='<p>A reader might assume pre-2000 trucks were belching black soot. They were not. By 1999, new heavy-duty diesel engines were <strong>eighty-three percent cleaner on particulate matter than the 1988 federal baseline</strong> &mdash; all achieved through engine design alone: no aftertreatment, no filters, no EGR, no DEF. The 2007 DPF mandate demanded a further ninety-percent reduction <em>on top of</em> that &mdash; from 0.10 to 0.01 grams per brake horsepower-hour. <strong>That last step is what bolted a five-thousand-dollar filter onto every new American truck. The Constitution does not authorize the federal government to demand that step &mdash; at the cost it imposes &mdash; on engine technology whose patents have already expired.</strong></p>';
-
-  h+='<div class="b3-sect">WHY THE CASE IS FILABLE IN 2026 AND WAS NOT BEFORE</div>';
-  h+='<p>Chevron deference closed the courthouse door for forty years; the current Court has reopened it. These doctrinal shifts are not the substantive grounds &mdash; they are the procedural scaffolding that makes the two prongs newly reachable. <em>Loper Bright v. Raimondo</em> (2024) ended Chevron, so courts no longer defer to agency interpretation of statutes. <em>West Virginia v. EPA</em> (2022) brought the Major Questions Doctrine, removing the deference burden from constitutional challenges to rules the size of the post-2007 aftertreatment architecture. <em>Cedar Point Nursery v. Hassid</em> (2021), <em>Tyler v. Hennepin County</em> (2023), and <em>Sheetz v. El Dorado</em> (2024) broadened the takings doctrine on three independent axes in five years. <strong>Nobody has connected the dots before. That is not the weakness of the case. It is the opportunity.</strong></p>';
-
-  h+='<div class="b3-sect">EPA FIXED 10%. THE CONSTITUTION FIXES 90%.</div>';
-  h+='<table class="b3-cmp"><thead><tr><th></th><th>EPA Guidance</th><th>Legislation (S.3007)</th><th>Patent Clause Ruling</th></tr></thead><tbody>';
-  h+='<tr><td>Permanence</td><td>Reversed by next administrator</td><td>Repealed by next Congress</td><td>Binds every future administration, Congress, and agency</td></tr>';
-  h+='<tr><td>Scope</td><td>Only what EPA can reach</td><td>Only what the bill specifies</td><td>Every patent-expired design, every agency, every state</td></tr>';
-  h+='<tr><td>Authority</td><td>Statutory discretion</td><td>Statutory authority</td><td>Supreme law of the land</td></tr>';
-  h+='<tr><td>CARB</td><td>Does not bind states</td><td>Federal only</td><td>Supremacy Clause binds all states</td></tr>';
-  h+='</tbody></table>';
-  h+='<p class="b3-cmp-note">Every guidance action of 2025\u20132026 can be reversed by the next administration. A Patent Clause ruling cannot.</p>';
-
-  h+='<div class="b3-sect">WHY NO ONE HAS RAISED IT IN FIFTY-FIVE YEARS</div>';
-  h+='<div class="b3-forces">';
-  h+='<div style="display:table-row">';
-  h+='<div class="b3-force"><strong>Force 1 &mdash; The corrupt ecosystem.</strong> Regulatory capture: lobbyists, legislators, revolving-door agency staff, and &mdash; until <em>Loper Bright</em> (2024) &mdash; forty years of <em>Chevron</em> deference. Every node has reason to leave the constitutional question on the floor.</div>';
-  h+='<div class="b3-force"><strong>Force 2 &mdash; Profiteers and Environmentalists cooperate.</strong> Bruce Yandle\u2019s 1983 framework. Once truck manufacturers accepted the regulations, they became the highest barrier to competitive entry in the industry\u2019s history. Environmental and public health organizations lobbied for the rules never asking whether the Constitution permits \u201cnew motor vehicle\u201d standards to apply to engine technology whose patents have expired.</div>';
-  h+='</div>';
-  h+='<div style="display:table-row">';
-  h+='<div class="b3-force"><strong>Force 3 &mdash; The institutional blind spot.</strong> The expired-patent commons is categorically absent from the operating thinking of EPA, NHTSA, DOE, Congress, every administration of the last fifty-five years, and the academic disciplines that might have noticed.</div>';
-  h+='<div class="b3-force"><strong>Force 4 &mdash; The doctrinal floor.</strong> Until <em>Loper Bright</em> (2024), the doctrines making this case filable today did not exist. A scholar who privately recognized the violation could not have brought it to court.</div>';
-  h+='</div>';
-  h+='<div style="display:table-row">';
-  h+='<div class="b3-force"><strong>Force 5 &mdash; Moral acquiescence.</strong> A few thousand participants across fifty-five years who saw the constitutional question and chose silence &mdash; patent attorneys, agency lawyers, scholars who continued to defend positions they knew the Constitution disfavored.</div>';
-  h+='<div class="b3-force"><strong>Force 6 &mdash; Rule-induced behavior.</strong> The other ~95% &mdash; consumers, manufacturers, journalists, judges, ordinary citizens &mdash; for whom the question never came into view. Ordinary compliance produces the silence.</div>';
-  h+='</div>';
-  h+='</div>';
-  h+='<p style="margin-top:3pt"><em>Loper Bright</em> already collapsed Force 4 and Force 1\u2019s deference leg. <strong>The remaining forces will not hold once the first court is asked the constitutional question directly.</strong></p>';
-  h+='</div>';
-
-  // ===== PAGE 3 =====
-  h+='<div class="page bp b3p">';
-  h+='<div class="b3-hero3">';
-  h+='<div class="b3-h1">Fifty-Five Years of Expired Patents.</div>';
-  h+='<div class="b3-h2">Not One New Truck Built From Them.</div>';
-  h+='</div>';
-
-  h+='<div class="b3-sect">YOUR ASSOCIATION HAS STANDING</div>';
-  h+='<p>Under <em>Hunt v. Washington State Apple Advertising Commission</em> (1977), a trade association sues on behalf of its members when three conditions are met. Your association meets all three: <strong>members have standing individually</strong> &mdash; every member who has bought a Class 8 truck since 2007 has paid the aftertreatment markup on engine technology whose patents have expired (concrete, documented, traceable fiscal injury); <strong>the interests are germane to the organization\u2019s purpose</strong> &mdash; challenging regulations that inflate equipment costs is core to a trucking association\u2019s mission; and <strong>no individual member participation is required</strong> &mdash; declaratory judgment on the Patent Clause is a pure question of law.</p>';
-
-  h+='<div class="b3-sect">THE REMEDY: A THREE-LEGGED STOOL</div>';
-  h+='<p>Two legs flow from the court ruling itself; the third comes after, from Congress or the President. <strong>Leg 1 &mdash; Grandfather exemption:</strong> a product remanufactured on a public-domain platform is held to the federal safety and emissions standards in effect during the platform year being mimicked &mdash; a 1999 platform meets 1998 standards, with clear consumer labeling <em>\u201cBuilt to 1998 EPA emission standards.\u201d</em> <strong>Leg 2 &mdash; Independent engineering certification:</strong> platform-year compliance verified by independent engineering certification modeled on Underwriters Laboratories &mdash; not by any federal agency. <strong>Leg 3 &mdash; Trade-policy protection:</strong> roughly ninety countries already permit remanufacturing of patent-expired designs, so after the ruling, Congress or the President protects the emergent American remanufacturing industry from established foreign remanufacturers while domestic supply scales. Without Leg 3, the price relief is real but the manufacturing jobs flow overseas alongside it.</p>';
-
-  h+='<div class="b3-sect">YOU DO NOT HAVE TO PAY FOR THIS FIGHT</div>';
-  h+='<p>Public-interest legal foundations take constitutional cases pro bono and litigate them all the way to the Supreme Court.</p>';
-  h+='<div class="b3-fnd-grid">';
-  h+='<div class="b3-fnd"><span class="b3-fnd-h">Pacific Legal Foundation</span>18 of 20 wins at SCOTUS. Represented <em>Sheetz v. El Dorado</em>, one of the rulings cited above.</div>';
-  h+='<div class="b3-fnd"><span class="b3-fnd-h">Institute for Justice</span>11 of 13 SCOTUS wins. 100+ active cases on property rights and economic liberty.</div>';
-  h+='<div class="b3-fnd"><span class="b3-fnd-h">New Civil Liberties Alliance</span>Pro bono against administrative overreach. Their case (<em>Relentless, Inc.</em>) was consolidated with <em>Loper Bright v. Raimondo</em>.</div>';
-  h+='</div>';
-  h+='<p style="font-size:8pt;font-style:italic;color:#6B6356;margin:2pt 0">Your association may not need to fund anything.</p>';
-
-  h+='<div class="b3-sect">THE ASYMMETRIC BET</div>';
-  h+='<div class="b3-bet"><p><strong>Win:</strong> the court rules the post-1970 regulatory architecture unconstitutional as applied to expired-patent designs &mdash; the DPF mandate ends on pre-2000 platforms, domestic remanufacturing opens, and Class 8 prices come down across the board (the same dynamic by which brand-name drug prices fall thirty to eighty percent when generics enter the market). <strong>Partial win:</strong> the court reaches some regulations but not others &mdash; blockage shrinks, other circuits follow. <strong>Loss:</strong> the court upholds the regulations in this circuit, but nine others remain open; your members are already 100% blocked, so nothing has worsened &mdash; the loss becomes the petition that creates Supreme Court review. <span class="b3-closer">There is no fourth outcome where your members are worse off than today. That asymmetry is the entire point.</span></p></div>';
-
-  h+='<div class="b3-coalition">Nineteen plaintiff categories are being organized around this argument. Of those, <strong>semi-truck owner-operators are the most injured group on a per-member basis &mdash; and the most promising group to take this constitutional question to a federal court</strong>. Your association may not be filing alone. Your members are the case the rest of the coalition is waiting for.</div>';
-
-  h+='<div class="b3-sect">FOUR STEPS TO ACTION</div>';
-  h+='<ol class="b3-actions">';
-  h+='<li><strong>Share this briefing with your general counsel and your board.</strong> Ask them to evaluate the grandfathering argument &mdash; not the straw man.</li>';
-  h+='<li><strong>Read the underlying materials</strong> at <strong>x.com/RoleighMartin/articles</strong> (see resources below).</li>';
-  h+='<li><strong>Schedule a thirty-minute call.</strong> If the argument doesn\u2019t hold up under your counsel\u2019s questioning, you\u2019ve lost half an hour.</li>';
-  h+='<li><strong>Evaluate joining as an associational plaintiff.</strong> Pro bono representation is available.</li>';
-  h+='</ol>';
-
-  h+='<div class="b3-sect">ADDITIONAL KEY ARTICLES AND RESOURCES &nbsp;&middot;&nbsp; <span style="font-weight:normal;font-style:italic;font-size:9pt">at x.com/RoleighMartin/articles</span></div>';
-  h+='<table class="b3-articles"><tbody>';
-  h+='<tr><td>Trucking-specific</td><td><em>\u201cSemi-Truck Owner-Operators Pay $5,000 for a Filter the Constitution Says Should Not Be Required\u201d</em></td></tr>';
-  h+='<tr><td>Full Patent Clause analysis</td><td><em>\u201cThe Constitutional Violation No One Reports: Who Profits from Blocking Expired-Patent Competition?\u201d</em></td></tr>';
-  h+='<tr><td>The international pattern</td><td><em>\u201cWhy Wealthy Nations Break the Patent Promise That Poor Nations Honor\u201d</em></td></tr>';
-  h+='</tbody></table>';
-
-  h+='<div class="b3-byline"><strong>Roleigh Martin</strong> (U.S. Patent No. 5,359,509) &middot; roleigh@pobox.com &middot; x.com/RoleighMartin &middot; 952-905-0822 &middot; SSRN: 6166206. Manuscript <em>The Forgotten Half of the Patent Clause: What Was Promised When Patents Expired</em>, with foreword by <strong>Gord Magill</strong> (<em>End of the Road: Inside the War on Truckers</em>, Creed &amp; Culture, March 2026), under review at Publisher. <span class="b3-ai">Developed with principal assistance from Claude Opus 4.6 (Anthropic), OpenCase, and SuperGrok (xAI).</span></div>';
-
-  h+='</div>';
-
-  return h;
+var h='';
+// PAGE 1
+h+='<div class="page bp b3p">';
+h+='<div class="b3-hero1"><div class="b3-h1">$80,000 for a Brand-New Truck Built to a 1999 Design</div><div class="b3-h2">against about $160,000 or more for a new Class 8 truck today</div><div class="b3-deck">A 1999 Peterbilt 379 with a Caterpillar C-15 is legal to drive on every American highway today. No one may build a new one as it was designed. The book puts what such rules cost at $22 trillion since 1970, or $3,385 per household per year. This briefing explains why, what it means for your members’ jobs, and the legal AI tools that let your lawyers test it.</div></div>';
+h+='<div class="b3-sect">WHAT THE BOOK ARGUES</div>';
+h+='<p>When this argument was first put to a regional trucking association’s counsel, he summarized it as “Government regulation of a product must stop after twenty years.” That is not the argument. Federal law already grandfathers old designs: a 1968 Ford F-100 was not required to add a catalytic converter when the Clean Air Act passed in 1970, and a 1999 Detroit Series 60 drives legally today because the Act gives EPA authority over “new motor vehicles or new motor vehicle engines,” measured at the time of manufacture. The question is what happens when someone wants to build a new copy of an old design whose patents have expired.</p>';
+h+='<p>There is a precedent in aviation history. After the last patent on its original landing gear expired in 1969, Cessna built new 172 Skyhawks for 17 years, from 1969 to 1986, to a certification basis written before 1965, while any competitor without Cessna’s permission faced newer rules. The FAA allowed that time-shift only for the certificate’s holder and those it licensed.</p>';
+h+='<p>The Patent Clause lets Congress promote progress “by securing for limited Times to Authors and Inventors the exclusive Right” to their work. When the term ends, the design enters the public domain. A newly built 1999 Peterbilt 379 with a Caterpillar 3406E or first-year C-15, the same engine and chassis, certified by an independent engineer, should meet the 1998–2003 EPA standards its original met, not 2026 standards that would turn it into a different engine. <strong>This is a time-shift, not a repeal:</strong> new designs still meet today’s rules, and the remaker asks only for the standards the original maker was held to.</p>';
+h+='<div class="b3-sect">THE SECOND MONOPOLY</div>';
+h+='<p>When a patent expires, its term ends. The rules written after 1970 keep the exclusion going: no one may build the expired design new, not even its original maker. Three authorities define that exclusion as a monopoly. The Constitution secures “the exclusive Right,” a right measured by the public it shuts out. Sir Edward Coke, whose law books Jefferson and John Adams studied, defined a monopoly as an allowance under which others are “restrained of any freedom or liberty that they had before.” And in <em>Continental Paper Bag Co. v. Eastern Paper Bag Co.</em> (1908), the Supreme Court let a patent’s owner that had never used its machine stop a competitor: exclusion is “the very essence of the right conferred by the patent.” <strong>A monopoly needs no manufacturing, only the power to exclude.</strong> After the patent expires, the federal government still secures that exclusion, now through its rulebook and with no term. The Clause allows only “securing for limited Times to Authors and Inventors the exclusive Right.”</p>';
+h+='<div class="b3-sect">TWO INDEPENDENT CONSTITUTIONAL PRONGS</div>';
+h+='<p>The case rests on two suspenders, either sufficient on its own.</p>';
+h+='<div class="b3-twocol"><div class="b3-twocol-cell"><h5>The Patent Clause Prong</h5><p>Article I, § 8, Clause 8 gives Congress the power of “securing for limited Times to Authors and Inventors the exclusive Right” to their discoveries. <em>Bonito Boats v. Thunder Craft</em> (1989) and <em>Kimble v. Marvel Entertainment</em> (2015) hold that when a patent expires, the design enters the public domain, and no state or private contract may revive the expired monopoly. A federal rulebook that keeps the public from building the expired design keeps the original maker’s shelter from competition with no end, which the Clause’s limit forbids.</p></div>';
+h+='<div class="b3-twocol-cell"><h5>The Takings Clause Prong</h5><p>The public’s right to make, copy, improve and remake an expired design is property. <em>Ruckelshaus v. Monsanto</em> (1984) held that a trade secret, which has no physical form, is property the Takings Clause protects. <em>Lucas v. South Carolina Coastal Council</em> (1992) held that a rule leaving land no economically viable use is a taking in itself, with no weighing of the government’s reasons. A rulebook that leaves an expired design no lawful use, for anyone, in any year, does to the public’s right what <em>Lucas</em> held a taking of land. That step is the book’s own.</p></div></div>';
+h+='<div class="b3-sect">THE REMEDY</div>';
+h+='<p><strong>A time-shift, not a repeal.</strong> A brand-new truck built to a design whose patents expired 20 or more years ago would face the federal standards its original model faced, and no later ones, with independent engineering certification that it is faithful to that design. It carries the original model year on a label and its own name, since trademarks stay with the original maker. New designs still meet today’s standards.</p>';
+h+='<p><strong>Built in America.</strong> Remade trucks could be built on American lines. Congress or the President keeps full authority over imports.</p>';
+h+='</div>';
+// PAGE 2
+h+='<div class="page bp b3p">';
+h+='<div class="b3-hero2"><div class="b3-h1">Federal Rules Give the Driverless Truck Its Edge</div><div class="b3-h2">They block the $80,000 truck that would keep your members in the cab</div></div>';
+h+='<div class="b3-sect">WHO IS EXPOSED</div>';
+h+='<div class="b3-stat"><div class="b3-stat-cell"><div class="b3-statnum">4.88 million</div><div class="b3-statlabel">Americans say their job is driving (BLS, 2025)</div></div><div class="b3-stat-cell"><div class="b3-statnum">3.58 million</div><div class="b3-statlabel">drive trucks (ATA)</div></div><div class="b3-stat-cell"><div class="b3-statnum">about 900,000</div><div class="b3-statlabel">own the truck they drive</div></div><div class="b3-stat-cell"><div class="b3-statnum">7.6 to 9.4 million</div><div class="b3-statlabel">jobs exposed across a move to driverless trucks</div></div></div>';
+h+='<p>The last figure counts the job each driving job supports, at travel centers, motels, diners, shops and the payroll a wage feeds (multipliers of 1.9 to 2.1). The loss would come first in rural counties.</p>';
+h+='<div class="b3-sect">HOW THE RULES HELP THE ROBOT</div>';
+h+='<p>Every sensor, radar and line of code in a driverless truck is under live patent. A 1999 design shed its royalties long ago, yet federal rules keep anyone from building it new. One remote supervisor now watches about six driverless trucks; Goldman Sachs expects 26 by 2035.</p>';
+h+='<table class="b3-cmp"><thead><tr><th>Truck</th><th>Source</th><th>Cost per mile</th></tr></thead><tbody>';
+h+='<tr><td>Driverless, 2025</td><td>Goldman Sachs</td><td>about $8.56</td></tr>';
+h+='<tr><td>Driverless, 2035</td><td>Goldman Sachs</td><td>toward $2.03</td></tr>';
+h+='<tr><td>Brand-new 1999 design, driver’s wage included</td><td>The book’s arithmetic</td><td>about $2.11</td></tr></tbody></table>';
+h+='<p class="b3-cmp-note">Goldman Sachs expects the driverless truck to cost less than a human-driven one around 2028.</p>';
+h+='<p>The book works the arithmetic: a ruling by 2030 keeps the newly remade truck well under the driverless truck’s cost per mile; a ruling in 2033 keeps it barely under. <strong>Every year of delay narrows that margin, which is why the book comes first.</strong></p>';
+h+='<div class="b3-sect">THE CAB</div>';
+h+='<p>A brand-new truck built to a 1999 design after a ruling would carry no driver-facing camera and no telematics selling a driver’s day to insurers. <em>The Surveillance Premium</em> (Chapter 17) explains why.</p>';
+h+='<div class="b3-sect">NOT JUST THE LONG-HAUL DRIVER</div>';
+h+='<p>The logger, the grain hauler and the dump-truck owner buy the same over-priced engine. So do some 16,000 fuel-dealer firms, the milk haulers whose trucks must run every day or every other day, some 21,000 waste-collection firms, some 7,300 septic and vacuum operators and some 3,700 ready-mix concrete firms. Each carries federal and state rules of its own, with the diesel rules paid on top.</p>';
+h+='<div class="b3-sect">WHAT YOUR MEMBERS CANNOT BUY AT ANY PRICE</div>';
+h+='<p>A new 1999 Peterbilt 379 with a Caterpillar 3406E or first-year C-15, built on American lines and certified to 1998–2003 emission standards, at roughly <strong>$80,000</strong>; a new Kenworth W900 with a Cummins N14, in the same range; a new platform with a Detroit Series 60. These engines powered American freight for decades, and any independent mechanic can service them.</p>';
+h+='<div class="b3-sect">THE ENVIRONMENTAL OBJECTION, ANSWERED</div>';
+h+='<p>A reader might assume pre-2000 trucks were belching black soot. They were not. By 1999, new heavy-duty diesel engines were <strong>83 percent cleaner on particulate matter than the 1988 federal baseline</strong>, all through engine design: no aftertreatment, no filters, no EGR, no DEF. The 2007 filter mandate demanded a further 90 percent cut on top of that, from 0.10 to 0.01 grams per brake horsepower-hour. That last step bolted a $5,000 filter onto every new American truck. The Constitution does not let the federal government demand that step of a new truck built to a design whose patents have expired.</p>';
+h+='<div class="b3-sect">HOW YOU CAN HELP</div>';
+h+='<p>A publisher wants to see readers waiting before it commits. Two more steps would help, and neither costs your association anything: enter an email address at the book’s sign-up page, https://marti124.github.io/Patent_BkSignup/, to be told when the book can be ordered, and pass that page to your members in your newsletter, magazine or meetings.</p>';
+h+='</div>';
+// PAGE 3
+h+='<div class="page bp b3p">';
+h+='<div class="b3-hero3"><span class="b3-h1" style="display:inline">What a Truck Costs at the Dealer</span><span class="b3-h2" style="display:inline;margin-left:9pt;font-size:11pt">New today, or brand-new to a patent-expired design</span></div>';
+h+='<table class="b3-cmp"><thead><tr><th></th><th>New Class 8 today</th><th>Brand-new 1999 design, after a ruling</th></tr></thead><tbody>';
+h+='<tr><td>Price</td><td>about $159,000 to $168,000 for a 2026 Kenworth T680 day cab at dealers (December 2026); sleepers and heavy-spec trucks cost more</td><td>about $80,000 (1999 Peterbilt 379)</td></tr>';
+h+='<tr><td>Emission-control parts</td><td>$3,000 to $5,000 in MECA-member components</td><td>none: no filter, no SCR, no DEF</td></tr>';
+h+='<tr><td>Filter replacement</td><td>$2,000 to $8,000, every 200,000 to 400,000 miles</td><td>none</td></tr>';
+h+='<tr><td>Aftertreatment upkeep</td><td>13 percent of lifetime maintenance (ATA)</td><td>none</td></tr>';
+h+='<tr><td>Penalty for removing it</td><td>$5,911 per violation for an individual; $59,114 for a manufacturer or dealer</td><td>nothing to remove</td></tr>';
+h+='<tr><td>Standards</td><td>today’s</td><td>the 1998–2003 standards its original met, certified by an independent engineer</td></tr></tbody></table>';
+h+='<p class="b3-cmp-note">Every new truck gets cheaper too. When remakes exist, makers must price against them, as brand-name drug prices fall 30 to 80 percent when generics enter.</p>';
+h+='<div class="b3-sect">LEGAL AI WITHIN YOUR REACH</div>';
+h+='<p>Lawyers know AI for fabricated citations: by August 2026 a public database had logged more than 1,900 court decisions that caught them. The same year, AI models found flaws in code experts had audited for 27 years, and <em>Science</em> reported that a panel of AI models diagnosed hard cases correctly 2.3 times as often as doctors working alone.</p>';
+h+='<p>The book’s team of legal AI models read more than 120 Supreme Court rulings and found 20 holdings, drawn from 41 rulings in 15 fields of law, from bankruptcy and trademark to property, foreign relations and Indian law. Surveys of current casebooks found 9 of the 41 taught in none of them, 7 only in notes or tables of cases, and 6 as a main case in only a few books. Every ruling was opened and read before it was cited. No single holding states the argument. <strong>The book puts four of them together to show that after a patent expires the federal government still secures the exclusion, now through its rulebook and with no term.</strong> The book holds all its AI work to a 10-step checking process. In June 2026 the open-book examination in Chapter 28 went to 11 AI models from rival companies, and every one found, on the authorities provided, a genuine constitutional question. Your lawyers can rerun it with the models they use.</p>';
+h+='<div class="b3-sect">FOUR STEPS</div>';
+h+='<div class="b3-steps">';
+h+='<div class="b3-step"><span class="n">1</span><span class="h">SIGN UP, AND TELL YOUR MEMBERS</span>Enter an email address at https://marti124.github.io/Patent_BkSignup/ to be told when the book can be ordered, and put the page in your newsletter, magazine or meetings. Each sign-up shows a publisher that readers are waiting.</div>';
+h+='<div class="b3-step"><span class="n">2</span><span class="h">GET A REVIEW COPY</span>Email RoleighMartin@proton.me for a free review copy (printed, PDF, e-book, or an audiobook made for your leadership and staff by name) and pass it to your board and counsel.</div>';
+h+='<div class="b3-step"><span class="n">3</span><span class="h">PUT LEGAL AI TO WORK</span>Have your lawyers run the open-book examination in Chapter 28 with the AI models they use, then test the rules your members face against the Patent Clause and the Takings Clause.</div>';
+h+='<div class="b3-step"><span class="n">4</span><span class="h">AFTER PUBLICATION, A TEST CASE</span>With the book in print and widely covered, members will ask their associations to seek a ruling from a federal court (a declaratory judgment, 28 U.S.C. § 2201) on trucks built to designs whose patents expired 20 or more years ago.</div>';
+h+='</div>';
+h+='<div class="b3-sect">THE BOOK BEHIND THIS BRIEFING</div>';
+h+='<div class="b3-box"><div class="t">The Second Monopoly: The Patent Expired. The Exclusion Didn’t and It Doubled the Cost of American Living</div><p style="margin:1pt 0 2pt"> Foreword by Gord Magill, author of <em>End of the Road: Inside the War on Truckers</em>.</p><p style="margin:0">The book sets out both grounds, more than 120 Supreme Court rulings, and over 340 pages of notes online. Three chapters are written for the cab: <em>The Trucker’s Burden</em> (Chapter 15), <em>The Surveillance Premium</em> (Chapter 17) and <em>The Last Human Driver</em> (Chapter 18). To be told when it can be ordered: <a href="https://marti124.github.io/Patent_BkSignup/" style="color:#0F2A4A;font-weight:bold">https://marti124.github.io/Patent_BkSignup/</a></p></div>';
+h+='<div class="b3-byline"><strong>Roleigh Martin</strong> is co-inventor of U.S. AI-based Patent No. 5,359,509 and a constitutional researcher whose articles on X have drawn more than eight million impressions. Contact: RoleighMartin@proton.me | 952-905-0822 | x.com/RoleighMartin/articles | SSRN Abstract ID 6166206. Developed with principal assistance from Claude Opus 4.6 (Anthropic), OpenCase and GPT-5.2 Thinking. The author is not a lawyer. This is not legal advice.</div>';
+h+='</div>';
+return h;
 }
-
 </script>
-<!-- DATA ERROR REPORT MODAL -->
-
 </body>
 </html>
